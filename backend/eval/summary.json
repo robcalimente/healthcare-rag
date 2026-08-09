@@ -1,12 +1,12 @@
 {
   "total_questions": 40,
   "graded_questions": 40,
-  "answer_accuracy": 0.675,
+  "answer_accuracy": 0.65,
   "router_accuracy": 1.0,
   "by_mode": {
     "patient": {
       "n": 20,
-      "answer_accuracy": 0.35
+      "answer_accuracy": 0.3
     },
     "population": {
       "n": 20,

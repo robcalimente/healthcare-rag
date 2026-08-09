@@ -46,7 +46,7 @@ population-scoped), each with an answer mechanically derivable from the underlyi
 Synthea data (not guessed). Retrieval/router path is scored automatically; answer
 correctness is graded manually. Results are published on the project's own
 methodology page, not just claimed in this README. Current numbers: population-mode
-(structured counting) is 100% accurate; patient-mode list questions are 35% under
+(structured counting) is 100% accurate; patient-mode list questions are 30% under
 strict all-or-nothing grading, a real and documented retrieval-depth limitation, not
 smoothed over.
 

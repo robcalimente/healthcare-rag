@@ -5,11 +5,11 @@
 export const evalSummary = {
   total_questions: 40,
   graded_questions: 40,
-  answer_accuracy: 0.675,
+  answer_accuracy: 0.65,
   router_accuracy: 1.0,
   by_mode: {
-    patient: { n: 20, answer_accuracy: 0.35 },
+    patient: { n: 20, answer_accuracy: 0.30 },
     population: { n: 20, answer_accuracy: 1.0 },
   },
-  eval_date: "2026-08-07",
+  eval_date: "2026-08-09",
 };

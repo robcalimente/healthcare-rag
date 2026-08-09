@@ -129,7 +129,7 @@ export default function Methodology() {
         <p>
           Population-mode counting questions are 100% accurate &mdash; the
           structured-query router path is deterministic and exact. Patient-mode
-          "list all X" questions score lower (35% under strict all-or-nothing
+          "list all X" questions score lower (30% under strict all-or-nothing
           grading: any missing or extra item counts as wrong) for a specific,
           understood reason: retrieval returns a fixed number of chunks per query,
           and a patient with more diagnosed conditions or medications than that
