@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { sendChat } from "../api";
 
@@ -10,8 +10,8 @@ const PATIENT_SUGGESTIONS = [
 
 const POPULATION_SUGGESTIONS = [
   "How many patients have hypertension?",
-  "What percentage of patients are taking lisinopril?",
-  "What conditions are commonly seen alongside diabetes in this population?",
+  "How many patients are taking lisinopril 10 MG Oral Tablet?",
+  "How many patients have diabetes and hypertension?",
 ];
 
 export default function ChatPanel({ mode, patientId, onNewTrace }) {
@@ -19,24 +19,30 @@ export default function ChatPanel({ mode, patientId, onNewTrace }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
 
   const suggestions = mode === "patient" ? PATIENT_SUGGESTIONS : POPULATION_SUGGESTIONS;
   const disabled = mode === "patient" && !patientId;
 
   async function ask(question) {
-    if (!question.trim() || disabled) return;
+    if (!question.trim() || disabled || loading) return;
     setError(null);
     setInput("");
     setMessages((m) => [...m, { role: "user", text: question }]);
     setLoading(true);
     try {
       const data = await sendChat({ mode, question, patientId });
-      setMessages((m) => [...m, { role: "assistant", text: data.answer }]);
+      if (!active.current) return;
+      setMessages((m) => [...m, { role: "assistant", text: data.answer, claims: data.claims, trace: data.trace, status: data.answer_status }]);
       onNewTrace(data.trace);
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      if (active.current) setError(err.message || "Something went wrong.");
     } finally {
-      setLoading(false);
+      if (active.current) setLoading(false);
     }
   }
 
@@ -69,7 +75,34 @@ export default function ChatPanel({ mode, patientId, onNewTrace }) {
               animate={{ opacity: 1, y: 0 }}
               className={`chat-message chat-message-${m.role}`}
             >
-              {m.text}
+              {m.role === "assistant" && m.claims?.length > 0 ? (
+                <>
+                  <p className="answer-scope">{m.trace.router_path === "structured" ? "Complete list within the retained dataset" : "Summary of retrieved evidence"} · Reference date {m.trace.as_of}</p>
+                  <ul className="answer-claims">
+                    {m.claims.map((claim, claimIndex) => (
+                      <li key={claimIndex}>
+                        <span>{claim.text}</span>
+                        <details className="claim-sources">
+                          <summary>{claim.source_ids.length} source {claim.source_ids.length === 1 ? "record" : "records"}</summary>
+                          {claim.source_ids.map((id) => {
+                            const source = m.trace.retrieved.find((record) => record.id === id);
+                            return source ? (
+                              <div className="claim-source" key={id}>
+                                <strong>{source.record_type} · {source.date}</strong>
+                                <p>{source.text}</p>
+                                <small>Record: {id}</small>
+                              </div>
+                            ) : null;
+                          })}
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : m.text}
+              {m.role === "assistant" && m.trace && (
+                <button className="answer-trace-button" onClick={() => onNewTrace(m.trace)}>View this answer's retrieval trace</button>
+              )}
             </motion.div>
           ))}
         </AnimatePresence>

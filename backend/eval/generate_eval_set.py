@@ -1,119 +1,95 @@
-"""
-Generates a ground-truth eval set of ~40 Q&A pairs, mixed patient-scoped and
-population-scoped, where every answer is computed directly from clinical.db --
-independent of the RAG pipeline being evaluated, so it's a real ground truth,
-not a guess.
+"""Reproducible v2 benchmark. Legacy eval_set.json is never overwritten.
 
-Output: backend/eval/eval_set.json
+Expected answers come from direct SQL, independent of app retrieval and routing.
+Held-out patients are disjoint from development patients. This is a development
+benchmark, not independent clinical validation.
 """
+import argparse
+import hashlib
 import json
 import random
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = ROOT / "data" / "processed" / "clinical.db"
-OUT_PATH = Path(__file__).resolve().parent / "eval_set.json"
-
-random.seed(42)
+DB_PATH = ROOT / 'data' / 'processed' / 'clinical.db'
 
 
-def get_conn():
-    conn = sqlite3.connect(DB_PATH)
+def generate(path=DB_PATH):
+    conn = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
     conn.row_factory = sqlite3.Row
-    return conn
-
-
-def build_patient_scoped_questions(conn, n=20):
-    patients = conn.execute(
-        "SELECT id, first_name, last_name FROM patients WHERE deathdate IS NULL ORDER BY RANDOM() LIMIT ?",
-        (n,),
-    ).fetchall()
-
+    rng = random.Random(42)
+    as_of = conn.execute('SELECT MAX(substr(start,1,10)) FROM encounters').fetchone()[0]
+    patients = [r[0] for r in conn.execute('SELECT id FROM patients WHERE deathdate IS NULL ORDER BY id')]
+    rng.shuffle(patients)
     questions = []
-    for p in patients:
-        pid, name = p["id"], f"{p['first_name']} {p['last_name']}"
-
-        meds = conn.execute(
-            "SELECT description FROM medications WHERE patient_id = ? AND stop IS NULL",
-            (pid,),
-        ).fetchall()
-        med_list = sorted(set(m["description"] for m in meds))
-        questions.append({
-            "mode": "patient",
-            "patient_id": pid,
-            "patient_name": name,
-            "question": f"What medications is {name} currently on?",
-            "expected_answer_type": "medication_list",
-            "expected": med_list,
-        })
-
-        conds = conn.execute(
-            "SELECT description FROM conditions WHERE patient_id = ?",
-            (pid,),
-        ).fetchall()
-        cond_list = sorted(set(c["description"] for c in conds))
-        questions.append({
-            "mode": "patient",
-            "patient_id": pid,
-            "patient_name": name,
-            "question": f"What conditions has {name} been diagnosed with?",
-            "expected_answer_type": "condition_list",
-            "expected": cond_list,
-        })
-
-    return questions[:n]
-
-
-def build_population_scoped_questions(conn, n=20):
-    total = conn.execute("SELECT COUNT(*) FROM patients WHERE deathdate IS NULL").fetchone()[0]
-
-    top_conditions = conn.execute(
-        "SELECT description, COUNT(DISTINCT patient_id) as n FROM conditions "
-        "GROUP BY description ORDER BY n DESC LIMIT 15"
-    ).fetchall()
-    top_medications = conn.execute(
-        "SELECT description, COUNT(DISTINCT patient_id) as n FROM medications "
-        "WHERE stop IS NULL GROUP BY description ORDER BY n DESC LIMIT 15"
-    ).fetchall()
-
-    questions = []
-    for c in random.sample(top_conditions, min(10, len(top_conditions))):
-        pct = round(100 * c["n"] / total, 1) if total else 0.0
-        questions.append({
-            "mode": "population",
-            "question": f"How many patients have {c['description'].split(' (')[0]}?",
-            "expected_answer_type": "count",
-            "expected": {"n": c["n"], "total": total},
-        })
-        questions.append({
-            "mode": "population",
-            "question": f"What percentage of patients have {c['description'].split(' (')[0]}?",
-            "expected_answer_type": "percentage",
-            "expected": {"n": c["n"], "total": total, "percentage": pct},
-        })
-
-    for m in random.sample(top_medications, min(5, len(top_medications))):
-        pct = round(100 * m["n"] / total, 1) if total else 0.0
-        questions.append({
-            "mode": "population",
-            "question": f"How many patients are taking {m['description'].split(' (')[0]}?",
-            "expected_answer_type": "count",
-            "expected": {"n": m["n"], "total": total},
-        })
-
-    return questions[:n]
+    for split, selected in [('development', patients[:15]), ('held_out', patients[15:25])]:
+        for pid in selected:
+            for entity, table, templates in [
+                ('medication', 'medications', ['What medications is this patient currently on?', 'Show all active medications for this patient']),
+                ('condition', 'conditions', ['What conditions has this patient been diagnosed with?', 'List all diagnoses for this patient'])]:
+                sql = f'SELECT DISTINCT description FROM {table} WHERE patient_id = ?'
+                params = [pid]
+                if entity == 'medication':
+                    sql += ' AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?)'
+                    params += [as_of, as_of]
+                expected = sorted(row[0] for row in conn.execute(sql, params))
+                for template in templates:
+                    questions.append({'mode':'patient','patient_id':pid,'question':template,
+                                      'expected_answer_type':entity+'_list','expected':expected,
+                                      'expected_path':'structured','split':split})
+    total = len(patients)
+    # Allocate both domains explicitly; never slice a combined list that drops medications.
+    for entity, table, verb in [('condition','conditions','have'),('medication','medications','are taking')]:
+        names = [r[0] for r in conn.execute(f'SELECT DISTINCT description FROM {table} ORDER BY description')]
+        rng.shuffle(names)
+        for i, name in enumerate(names[:10]):
+            sql = f'SELECT COUNT(DISTINCT r.patient_id) FROM {table} r JOIN patients p ON p.id=r.patient_id WHERE p.deathdate IS NULL AND r.description=?'
+            params = [name]
+            if entity == 'medication':
+                sql += ' AND substr(r.start,1,10)<=? AND (r.stop IS NULL OR substr(r.stop,1,10)>?)'
+                params += [as_of,as_of]
+            n = conn.execute(sql, params).fetchone()[0]
+            for percentage in [False, True]:
+                question = f"{'What percentage of' if percentage else 'How many'} patients {verb} {name}?"
+                expected = {'n':n,'total':total}
+                if percentage:
+                    expected['percentage'] = round(100*n/total,1) if total else None
+                questions.append({'mode':'population','question':question,'domain':entity,
+                                  'expected_answer_type':'percentage' if percentage else 'count',
+                                  'expected':expected,'expected_path':'structured',
+                                  'split':'development' if i < 6 else 'held_out'})
+    for question in ['How many patients have unicorn disease?',
+                     'How many patients have diabetes and hypertension?',
+                     'What percentage of patients are taking an unknown drug?',
+                     'How many patients had hypertension before 2010?',
+                     'What is the prevalence of diabetes?',
+                     'How many patients have hypertension excluding those taking aspirin?']:
+        questions.append({'mode':'population','question':question,'expected_answer_type':'abstention',
+                          'expected':'clarification_needed','expected_path':'abstain','split':'challenge'})
+    for question in ['List all current medications except aspirin',
+                     'List all diagnoses and medications',
+                     'What medications was this patient taking in 2001?',
+                     'How many visits did this patient have last month?']:
+        questions.append({'mode':'patient','patient_id':patients[0],'question':question,
+                          'expected_answer_type':'abstention','expected':'clarification_needed',
+                          'expected_path':'abstain','split':'challenge'})
+    conn.close()
+    for i, q in enumerate(questions):
+        q['id'] = f'v2-{i+1:03}'
+    return {'version':'v2','seed':42,'dataset_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+            'as_of':as_of,'questions':questions,
+            'limitations':['Narrative correctness, citation entailment, and prompt-injection resilience require separate review.',
+                           'Held-out patients differ; question templates are shared. Population entities are split by name, not clinical concept.']}
 
 
 def main():
-    conn = get_conn()
-    questions = build_patient_scoped_questions(conn, n=20) + build_population_scoped_questions(conn, n=20)
-    conn.close()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, default=Path(__file__).with_name('eval_set_v2.json'))
+    args = parser.parse_args()
+    benchmark = generate()
+    args.output.write_text(json.dumps(benchmark, indent=2)+'\n')
+    print(f"Wrote {len(benchmark['questions'])} questions to {args.output}")
 
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(questions, f, indent=2)
-    print(f"wrote {len(questions)} eval questions to {OUT_PATH}")
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

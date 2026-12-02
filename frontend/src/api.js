@@ -17,8 +17,8 @@ export async function sendChat({ mode, question, patientId }) {
     }),
   });
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Request failed: ${text}`);
+    const error = await res.json().catch(() => null);
+    throw new Error(typeof error?.detail === "string" ? error.detail : "The request could not be completed. Please try again.");
   }
   return res.json();
 }

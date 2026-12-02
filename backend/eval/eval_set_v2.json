@@ -1,0 +1,2188 @@
+{
+  "version": "v2",
+  "seed": 42,
+  "dataset_sha256": "55a0855be113744e7dcf4c58b03ff47c3d6ead2fe01b8cb0c72553be8172c4a7",
+  "as_of": "2026-08-05",
+  "questions": [
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "albuterol 0.21 MG/ML Inhalation Solution",
+        "budesonide 0.125 MG/ML Inhalation Suspension"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-001"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "albuterol 0.21 MG/ML Inhalation Solution",
+        "budesonide 0.125 MG/ML Inhalation Suspension"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-002"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Primary dental caries (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-003"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Primary dental caries (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-004"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "599e8747-2073-a9a6-2374-de762685939e",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-005"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "599e8747-2073-a9a6-2374-de762685939e",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-006"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "599e8747-2073-a9a6-2374-de762685939e",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Body mass index 30+ - obesity (finding)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Leaking dental filling (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-007"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "599e8747-2073-a9a6-2374-de762685939e",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Body mass index 30+ - obesity (finding)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Leaking dental filling (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-008"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-009"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-010"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Medication review due (situation)",
+        "Otitis media (disorder)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-011"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Medication review due (situation)",
+        "Otitis media (disorder)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-012"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1fdc5756-c021-e73a-d48f-d594f9e6533e",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-013"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1fdc5756-c021-e73a-d48f-d594f9e6533e",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-014"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1fdc5756-c021-e73a-d48f-d594f9e6533e",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Dental filling lost (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unemployed (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-015"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1fdc5756-c021-e73a-d48f-d594f9e6533e",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Dental filling lost (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unemployed (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-016"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-017"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-018"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-019"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-020"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet",
+        "lisinopril 10 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-021"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet",
+        "lisinopril 10 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-022"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Chronic kidney disease stage 2 (disorder)",
+        "Fracture of bone (disorder)",
+        "Fracture of forearm (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Injury of neck (disorder)",
+        "Medication review due (situation)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)",
+        "Whiplash injury to neck (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-023"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Chronic kidney disease stage 2 (disorder)",
+        "Fracture of bone (disorder)",
+        "Fracture of forearm (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Injury of neck (disorder)",
+        "Medication review due (situation)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)",
+        "Whiplash injury to neck (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-024"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "0365221f-605b-47c0-d700-3e4e64d8743d",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-025"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "0365221f-605b-47c0-d700-3e4e64d8743d",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-026"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "0365221f-605b-47c0-d700-3e4e64d8743d",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute infective cystitis (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Reports of violence in the environment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-027"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "0365221f-605b-47c0-d700-3e4e64d8743d",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute infective cystitis (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Reports of violence in the environment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-028"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a4bf2f9e-a5fd-63ad-08c9-613647a796e9",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-029"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a4bf2f9e-a5fd-63ad-08c9-613647a796e9",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-030"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a4bf2f9e-a5fd-63ad-08c9-613647a796e9",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Obstructive sleep apnea syndrome (disorder)",
+        "Severe anxiety (panic) (finding)",
+        "Sleep disorder (disorder)",
+        "Social isolation (finding)",
+        "Unemployed (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-031"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a4bf2f9e-a5fd-63ad-08c9-613647a796e9",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Obstructive sleep apnea syndrome (disorder)",
+        "Severe anxiety (panic) (finding)",
+        "Sleep disorder (disorder)",
+        "Social isolation (finding)",
+        "Unemployed (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-032"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2756b12a-0b69-275a-f298-6e52b07e6181",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-033"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2756b12a-0b69-275a-f298-6e52b07e6181",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-034"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2756b12a-0b69-275a-f298-6e52b07e6181",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Alveolitis of jaw (disorder)",
+        "Dental filling lost (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Infection of tooth (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-035"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2756b12a-0b69-275a-f298-6e52b07e6181",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Alveolitis of jaw (disorder)",
+        "Dental filling lost (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Infection of tooth (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-036"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "badd4b78-df08-7dda-4fe0-12d107dcbd31",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-037"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "badd4b78-df08-7dda-4fe0-12d107dcbd31",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-038"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "badd4b78-df08-7dda-4fe0-12d107dcbd31",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Otitis media (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-039"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "badd4b78-df08-7dda-4fe0-12d107dcbd31",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Otitis media (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-040"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ad102644-bfa9-bf14-ee13-02240fd58b53",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-041"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ad102644-bfa9-bf14-ee13-02240fd58b53",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-042"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ad102644-bfa9-bf14-ee13-02240fd58b53",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-043"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ad102644-bfa9-bf14-ee13-02240fd58b53",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-044"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-045"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-046"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Burn injury (morphologic abnormality)",
+        "Essential hypertension (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Metabolic syndrome X (disorder)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Partial thickness burn (disorder)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-047"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Burn injury (morphologic abnormality)",
+        "Essential hypertension (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Metabolic syndrome X (disorder)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Partial thickness burn (disorder)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-048"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "750d132e-0fb0-5f7b-b0fb-b1b21e7b3fd4",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",
+        "Alendronic acid 10 MG Oral Tablet",
+        "Clopidogrel 75 MG Oral Tablet",
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "Nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",
+        "Simvastatin 10 MG Oral Tablet",
+        "Simvastatin 20 MG Oral Tablet",
+        "lisinopril 10 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-049"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "750d132e-0fb0-5f7b-b0fb-b1b21e7b3fd4",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",
+        "Alendronic acid 10 MG Oral Tablet",
+        "Clopidogrel 75 MG Oral Tablet",
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "Nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",
+        "Simvastatin 10 MG Oral Tablet",
+        "Simvastatin 20 MG Oral Tablet",
+        "lisinopril 10 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-050"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "750d132e-0fb0-5f7b-b0fb-b1b21e7b3fd4",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Has a criminal record (finding)",
+        "Ischemic heart disease (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Osteoporosis (disorder)",
+        "Part-time employment (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-051"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "750d132e-0fb0-5f7b-b0fb-b1b21e7b3fd4",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Has a criminal record (finding)",
+        "Ischemic heart disease (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Osteoporosis (disorder)",
+        "Part-time employment (finding)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-052"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "76d3c08c-720d-aab7-517e-2fe0c4912f23",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-053"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "76d3c08c-720d-aab7-517e-2fe0c4912f23",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-054"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "76d3c08c-720d-aab7-517e-2fe0c4912f23",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "History of tubal ligation (situation)",
+        "Laceration - injury (disorder)",
+        "Laceration of foot (disorder)",
+        "Normal pregnancy (finding)",
+        "Part-time employment (finding)",
+        "Prediabetes (finding)",
+        "Social isolation (finding)",
+        "Sterilization requested (situation)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-055"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "76d3c08c-720d-aab7-517e-2fe0c4912f23",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "History of tubal ligation (situation)",
+        "Laceration - injury (disorder)",
+        "Laceration of foot (disorder)",
+        "Normal pregnancy (finding)",
+        "Part-time employment (finding)",
+        "Prediabetes (finding)",
+        "Social isolation (finding)",
+        "Sterilization requested (situation)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-056"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a91c47e1-e92b-959a-ecff-9863a353ab50",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-057"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a91c47e1-e92b-959a-ecff-9863a353ab50",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-058"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a91c47e1-e92b-959a-ecff-9863a353ab50",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Primary dental caries (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-059"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "a91c47e1-e92b-959a-ecff-9863a353ab50",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Primary dental caries (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-060"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "65b35558-f1d4-0b32-1407-9fb79748896d",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-061"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "65b35558-f1d4-0b32-1407-9fb79748896d",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-062"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "65b35558-f1d4-0b32-1407-9fb79748896d",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Body mass index 30+ - obesity (finding)",
+        "Gingival disease (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Sprain (morphologic abnormality)",
+        "Sprain of ankle (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-063"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "65b35558-f1d4-0b32-1407-9fb79748896d",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Body mass index 30+ - obesity (finding)",
+        "Gingival disease (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Sprain (morphologic abnormality)",
+        "Sprain of ankle (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-064"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "695dda61-cfcf-2ba7-62f2-262ea5d51d21",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-065"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "695dda61-cfcf-2ba7-62f2-262ea5d51d21",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-066"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "695dda61-cfcf-2ba7-62f2-262ea5d51d21",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Otitis media (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-067"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "695dda61-cfcf-2ba7-62f2-262ea5d51d21",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Otitis media (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-068"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ef1ecf8d-bfe9-3280-d363-33e8c20544d9",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",
+        "Clopidogrel 75 MG Oral Tablet",
+        "Nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",
+        "Simvastatin 10 MG Oral Tablet",
+        "Simvastatin 20 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-069"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ef1ecf8d-bfe9-3280-d363-33e8c20544d9",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR metoprolol succinate 100 MG Extended Release Oral Tablet",
+        "Clopidogrel 75 MG Oral Tablet",
+        "Nitroglycerin 0.4 MG/ACTUAT Mucosal Spray",
+        "Simvastatin 10 MG Oral Tablet",
+        "Simvastatin 20 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-070"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ef1ecf8d-bfe9-3280-d363-33e8c20544d9",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Chronic sinusitis (disorder)",
+        "Full-time employment (finding)",
+        "Infection of tooth (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Limited social contact (finding)",
+        "Loss of teeth (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Primary dental caries (disorder)",
+        "Sinusitis (disorder)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Torus palatinus (disorder)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-071"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ef1ecf8d-bfe9-3280-d363-33e8c20544d9",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Chronic sinusitis (disorder)",
+        "Full-time employment (finding)",
+        "Infection of tooth (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Limited social contact (finding)",
+        "Loss of teeth (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Primary dental caries (disorder)",
+        "Sinusitis (disorder)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Torus palatinus (disorder)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-072"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "b1cdb391-4d6d-be95-407c-53f3eafa942e",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "{21 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Levora 0.15/30 28 Day]"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-073"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "b1cdb391-4d6d-be95-407c-53f3eafa942e",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "{21 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Levora 0.15/30 28 Day]"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-074"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "b1cdb391-4d6d-be95-407c-53f3eafa942e",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Acute infective cystitis (disorder)",
+        "Chronic low back pain (finding)",
+        "Chronic pain (finding)",
+        "Dental filling lost (finding)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Housing unsatisfactory (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Received higher education (finding)",
+        "Recurrent urinary tract infection (disorder)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-075"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "b1cdb391-4d6d-be95-407c-53f3eafa942e",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Acute infective cystitis (disorder)",
+        "Chronic low back pain (finding)",
+        "Chronic pain (finding)",
+        "Dental filling lost (finding)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Housing unsatisfactory (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Received higher education (finding)",
+        "Recurrent urinary tract infection (disorder)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-076"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "52e69047-d75f-46d9-a46d-a9410577df36",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "ferrous sulfate 325 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-077"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "52e69047-d75f-46d9-a46d-a9410577df36",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "ferrous sulfate 325 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-078"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "52e69047-d75f-46d9-a46d-a9410577df36",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Anemia (disorder)",
+        "Medication review due (situation)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-079"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "52e69047-d75f-46d9-a46d-a9410577df36",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Anemia (disorder)",
+        "Medication review due (situation)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-080"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "42c8494f-9437-25d6-8128-d4b434b225e3",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-081"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "42c8494f-9437-25d6-8128-d4b434b225e3",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-082"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "42c8494f-9437-25d6-8128-d4b434b225e3",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Sprain (morphologic abnormality)",
+        "Sprain of wrist (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-083"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "42c8494f-9437-25d6-8128-d4b434b225e3",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Medication review due (situation)",
+        "Sprain (morphologic abnormality)",
+        "Sprain of wrist (disorder)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-084"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2d4cdc8a-3d6f-6177-9bf9-6acc5d603184",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Acetaminophen 325 MG Oral Tablet [Tylenol]"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-085"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2d4cdc8a-3d6f-6177-9bf9-6acc5d603184",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Acetaminophen 325 MG Oral Tablet [Tylenol]"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-086"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2d4cdc8a-3d6f-6177-9bf9-6acc5d603184",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-087"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "2d4cdc8a-3d6f-6177-9bf9-6acc5d603184",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-088"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "4a85b7c3-42e0-2fcf-296f-6394003d5799",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-089"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "4a85b7c3-42e0-2fcf-296f-6394003d5799",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-090"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "4a85b7c3-42e0-2fcf-296f-6394003d5799",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Refugee (person)",
+        "Reports of violence in the environment (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-091"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "4a85b7c3-42e0-2fcf-296f-6394003d5799",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Refugee (person)",
+        "Reports of violence in the environment (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-092"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "f8dcc08f-7e01-d3ff-c53d-ba1350acbac0",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-093"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "f8dcc08f-7e01-d3ff-c53d-ba1350acbac0",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-094"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "f8dcc08f-7e01-d3ff-c53d-ba1350acbac0",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Gingivitis (disorder)",
+        "Loose dental filling (finding)",
+        "Medication review due (situation)",
+        "Polyp of colon (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-095"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "f8dcc08f-7e01-d3ff-c53d-ba1350acbac0",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Gingivitis (disorder)",
+        "Loose dental filling (finding)",
+        "Medication review due (situation)",
+        "Polyp of colon (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-096"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "c9b0fe42-d342-1dcf-a9aa-811aa991d044",
+      "question": "What medications is this patient currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-097"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "c9b0fe42-d342-1dcf-a9aa-811aa991d044",
+      "question": "Show all active medications for this patient",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-098"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "c9b0fe42-d342-1dcf-a9aa-811aa991d044",
+      "question": "What conditions has this patient been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Fractured dental filling (finding)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Neuropathy due to type 2 diabetes mellitus (disorder)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-099"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "c9b0fe42-d342-1dcf-a9aa-811aa991d044",
+      "question": "List all diagnoses for this patient",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Fractured dental filling (finding)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Neuropathy due to type 2 diabetes mellitus (disorder)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Stress (finding)"
+      ],
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-100"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Gingivitis (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 54,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-101"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Gingivitis (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 54,
+        "total": 100,
+        "percentage": 54.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-102"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Chronic kidney disease stage 2 (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 2,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-103"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Chronic kidney disease stage 2 (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 2,
+        "total": 100,
+        "percentage": 2.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-104"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Medication review due (situation)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 87,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-105"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Medication review due (situation)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 87,
+        "total": 100,
+        "percentage": 87.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-106"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Refugee (person)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 1,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-107"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Refugee (person)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 1,
+        "total": 100,
+        "percentage": 1.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-108"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Myocardial infarction (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 1,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-109"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Myocardial infarction (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 1,
+        "total": 100,
+        "percentage": 1.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-110"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Acute viral pharyngitis (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 27,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-111"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Acute viral pharyngitis (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 27,
+        "total": 100,
+        "percentage": 27.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-112"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Normal pregnancy (finding)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 19,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-113"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Normal pregnancy (finding)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 19,
+        "total": 100,
+        "percentage": 19.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-114"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Fracture of bone (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 4,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-115"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Fracture of bone (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 4,
+        "total": 100,
+        "percentage": 4.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-116"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Leaking dental filling (finding)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 7,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-117"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Leaking dental filling (finding)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 7,
+        "total": 100,
+        "percentage": 7.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-118"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Infection of tooth (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 5,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-119"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Infection of tooth (disorder)?",
+      "domain": "condition",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 5,
+        "total": 100,
+        "percentage": 5.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-120"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking Ibuprofen 200 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 0,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-121"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking Ibuprofen 200 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 0,
+        "total": 100,
+        "percentage": 0.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-122"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking levonorgestrel 0.000729 MG/HR Intrauterine System [Kyleena]?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 0,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-123"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking levonorgestrel 0.000729 MG/HR Intrauterine System [Kyleena]?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 0,
+        "total": 100,
+        "percentage": 0.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-124"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking albuterol 0.83 MG/ML Inhalation Solution?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 1,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-125"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking albuterol 0.83 MG/ML Inhalation Solution?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 1,
+        "total": 100,
+        "percentage": 1.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-126"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking tramadol hydrochloride 50 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 2,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-127"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking tramadol hydrochloride 50 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 2,
+        "total": 100,
+        "percentage": 2.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-128"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking Hydrochlorothiazide 25 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 14,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-129"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking Hydrochlorothiazide 25 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 14,
+        "total": 100,
+        "percentage": 14.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-130"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking insulin isophane  human 70 UNT/ML / insulin  regular  human 30 UNT/ML Injectable Suspension [Humulin]?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 2,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-131"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking insulin isophane  human 70 UNT/ML / insulin  regular  human 30 UNT/ML Injectable Suspension [Humulin]?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 2,
+        "total": 100,
+        "percentage": 2.0
+      },
+      "expected_path": "structured",
+      "split": "development",
+      "id": "v2-132"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking Hydrocortisone 10 MG/ML Topical Cream?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 1,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-133"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking Hydrocortisone 10 MG/ML Topical Cream?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 1,
+        "total": 100,
+        "percentage": 1.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-134"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking 168 HR Ethinyl Estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 0,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-135"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking 168 HR Ethinyl Estradiol 0.00146 MG/HR / norelgestromin 0.00625 MG/HR Transdermal System?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 0,
+        "total": 100,
+        "percentage": 0.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-136"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking Cefuroxime 250 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 0,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-137"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking Cefuroxime 250 MG Oral Tablet?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 0,
+        "total": 100,
+        "percentage": 0.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-138"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients are taking 72 HR Fentanyl 0.025 MG/HR Transdermal System?",
+      "domain": "medication",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 2,
+        "total": 100
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-139"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking 72 HR Fentanyl 0.025 MG/HR Transdermal System?",
+      "domain": "medication",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 2,
+        "total": 100,
+        "percentage": 2.0
+      },
+      "expected_path": "structured",
+      "split": "held_out",
+      "id": "v2-140"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have unicorn disease?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-141"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have diabetes and hypertension?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-142"
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients are taking an unknown drug?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-143"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients had hypertension before 2010?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-144"
+    },
+    {
+      "mode": "population",
+      "question": "What is the prevalence of diabetes?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-145"
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have hypertension excluding those taking aspirin?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-146"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "List all current medications except aspirin",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-147"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "List all diagnoses and medications",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-148"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "What medications was this patient taking in 2001?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-149"
+    },
+    {
+      "mode": "patient",
+      "patient_id": "5b8330bf-ddf3-8db1-6a57-f5ed0f7b62a9",
+      "question": "How many visits did this patient have last month?",
+      "expected_answer_type": "abstention",
+      "expected": "clarification_needed",
+      "expected_path": "abstain",
+      "split": "challenge",
+      "id": "v2-150"
+    }
+  ],
+  "limitations": [
+    "Narrative correctness, citation entailment, and prompt-injection resilience require separate review.",
+    "Held-out patients differ; question templates are shared. Population entities are split by name, not clinical concept."
+  ]
+}

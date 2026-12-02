@@ -1,0 +1,4335 @@
+{
+  "run_at": "2026-10-14T13:39:10.745357+00:00",
+  "transport": "local_testclient",
+  "eval_set": "eval_set.json",
+  "eval_sha256": "b7855c95b367a1049585e28af1952210a69293347ce9fe66cf524339406dcf43",
+  "dataset_sha256": null,
+  "results": [
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "patient_name": "Alfonso758 Ter\u00e1n294",
+      "question": "What medications is Alfonso758 Ter\u00e1n294 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": null,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "No active medications were found in the retained dataset for this patient. Older records may be absent.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "no_records",
+        "items": [],
+        "result": null
+      },
+      "latency_ms": 8.04
+    },
+    {
+      "mode": "patient",
+      "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+      "patient_name": "Alfonso758 Ter\u00e1n294",
+      "question": "What conditions has Alfonso758 Ter\u00e1n294 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Medication review due (situation)",
+        "Otitis media (disorder)",
+        "Viral sinusitis (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Medication review due (situation)\n\u2022 Otitis media (disorder)\n\u2022 Viral sinusitis (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+          "retrieved": [
+            {
+              "id": "condition-902f9fc354c00c6599b0",
+              "record_type": "condition",
+              "date": "2024-07-27",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2024-07-27. Stop: 2024-08-05.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2024-07-27. Stop: 2024-08-05."
+            },
+            {
+              "id": "condition-8a2cef6f830c2d0b3c41",
+              "record_type": "condition",
+              "date": "2023-03-31",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-03-31. Stop: 2023-07-07.",
+              "text": "Medication review due (situation). Start: 2023-03-31. Stop: 2023-07-07."
+            },
+            {
+              "id": "condition-d29d5381be61abcbe86e",
+              "record_type": "condition",
+              "date": "2023-09-08",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-09-08. Stop: 2023-09-08.",
+              "text": "Medication review due (situation). Start: 2023-09-08. Stop: 2023-09-08."
+            },
+            {
+              "id": "condition-51ef3bd4b7208a2bb1a2",
+              "record_type": "condition",
+              "date": "2023-12-08",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-12-08. Stop: 2023-12-08.",
+              "text": "Medication review due (situation). Start: 2023-12-08. Stop: 2023-12-08."
+            },
+            {
+              "id": "condition-8453acdc284524bfeb6f",
+              "record_type": "condition",
+              "date": "2024-03-08",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2024-03-08. Stop: 2024-09-06.",
+              "text": "Medication review due (situation). Start: 2024-03-08. Stop: 2024-09-06."
+            },
+            {
+              "id": "condition-eca83a6a0487ef88f8a5",
+              "record_type": "condition",
+              "date": "2025-03-07",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2025-03-07. Stop: 2025-09-05.",
+              "text": "Medication review due (situation). Start: 2025-03-07. Stop: 2025-09-05."
+            },
+            {
+              "id": "condition-d38bd3b7d65c1795a6d9",
+              "record_type": "condition",
+              "date": "2026-03-06",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-03-06. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2026-03-06. Stop: not recorded."
+            },
+            {
+              "id": "condition-33a42a0e86a0a6311e4c",
+              "record_type": "condition",
+              "date": "2023-06-29",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Otitis media (disorder). Start: 2023-06-29. Stop: 2023-09-08.",
+              "text": "Otitis media (disorder). Start: 2023-06-29. Stop: 2023-09-08."
+            },
+            {
+              "id": "condition-67c84df686f905c40c26",
+              "record_type": "condition",
+              "date": "2024-07-04",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Otitis media (disorder). Start: 2024-07-04. Stop: 2024-09-06.",
+              "text": "Otitis media (disorder). Start: 2024-07-04. Stop: 2024-09-06."
+            },
+            {
+              "id": "condition-6515ef242e471be3f901",
+              "record_type": "condition",
+              "date": "2025-07-26",
+              "patient_id": "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2025-07-26. Stop: 2025-08-22.",
+              "text": "Viral sinusitis (disorder). Start: 2025-07-26. Stop: 2025-08-22."
+            }
+          ],
+          "cited_ids": [
+            "condition-902f9fc354c00c6599b0",
+            "condition-8a2cef6f830c2d0b3c41",
+            "condition-d29d5381be61abcbe86e",
+            "condition-51ef3bd4b7208a2bb1a2",
+            "condition-8453acdc284524bfeb6f",
+            "condition-eca83a6a0487ef88f8a5",
+            "condition-d38bd3b7d65c1795a6d9",
+            "condition-33a42a0e86a0a6311e4c",
+            "condition-67c84df686f905c40c26",
+            "condition-6515ef242e471be3f901"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "ee4756e8-09fb-f7be-f6a4-0c0c479e81f0"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-902f9fc354c00c6599b0"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-8a2cef6f830c2d0b3c41",
+              "condition-d29d5381be61abcbe86e",
+              "condition-51ef3bd4b7208a2bb1a2",
+              "condition-8453acdc284524bfeb6f",
+              "condition-eca83a6a0487ef88f8a5",
+              "condition-d38bd3b7d65c1795a6d9"
+            ]
+          },
+          {
+            "text": "Otitis media (disorder)",
+            "source_ids": [
+              "condition-33a42a0e86a0a6311e4c",
+              "condition-67c84df686f905c40c26"
+            ]
+          },
+          {
+            "text": "Viral sinusitis (disorder)",
+            "source_ids": [
+              "condition-6515ef242e471be3f901"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute viral pharyngitis (disorder)",
+          "Medication review due (situation)",
+          "Otitis media (disorder)",
+          "Viral sinusitis (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.37
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "patient_name": "Nelly786 Renner328",
+      "question": "What medications is Nelly786 Renner328 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet",
+        "lisinopril 10 MG Oral Tablet"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Active medications in the retained dataset (reference date 2026-08-05).\n\u2022 Hydrochlorothiazide 25 MG Oral Tablet\n\u2022 amLODIPine 2.5 MG Oral Tablet\n\u2022 lisinopril 10 MG Oral Tablet",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+          "retrieved": [
+            {
+              "id": "medication-05fc3dad0c25a8d9a599",
+              "record_type": "medication",
+              "date": "2026-04-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded.",
+              "text": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-df330c36e39bbd4bb94e",
+              "record_type": "medication",
+              "date": "2026-04-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "amLODIPine 2.5 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded.",
+              "text": "amLODIPine 2.5 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-a87d4366e09422020d85",
+              "record_type": "medication",
+              "date": "2026-04-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "lisinopril 10 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded.",
+              "text": "lisinopril 10 MG Oral Tablet. Start: 2026-04-30T22:16:53Z. Stop: not recorded."
+            }
+          ],
+          "cited_ids": [
+            "medication-05fc3dad0c25a8d9a599",
+            "medication-df330c36e39bbd4bb94e",
+            "medication-a87d4366e09422020d85"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Hydrochlorothiazide 25 MG Oral Tablet",
+            "source_ids": [
+              "medication-05fc3dad0c25a8d9a599"
+            ]
+          },
+          {
+            "text": "amLODIPine 2.5 MG Oral Tablet",
+            "source_ids": [
+              "medication-df330c36e39bbd4bb94e"
+            ]
+          },
+          {
+            "text": "lisinopril 10 MG Oral Tablet",
+            "source_ids": [
+              "medication-a87d4366e09422020d85"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Hydrochlorothiazide 25 MG Oral Tablet",
+          "amLODIPine 2.5 MG Oral Tablet",
+          "lisinopril 10 MG Oral Tablet"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.52
+    },
+    {
+      "mode": "patient",
+      "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+      "patient_name": "Nelly786 Renner328",
+      "question": "What conditions has Nelly786 Renner328 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Chronic kidney disease stage 2 (disorder)",
+        "Fracture of bone (disorder)",
+        "Fracture of forearm (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Injury of neck (disorder)",
+        "Medication review due (situation)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Stress (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)",
+        "Whiplash injury to neck (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Chronic kidney disease stage 2 (disorder)\n\u2022 Fracture of bone (disorder)\n\u2022 Fracture of forearm (disorder)\n\u2022 Full-time employment (finding)\n\u2022 Gingivitis (disorder)\n\u2022 Injury of neck (disorder)\n\u2022 Medication review due (situation)\n\u2022 Microalbuminuria due to type 2 diabetes mellitus (disorder)\n\u2022 Not in labor force (finding)\n\u2022 Part-time employment (finding)\n\u2022 Stress (finding)\n\u2022 Victim of intimate partner abuse (finding)\n\u2022 Viral sinusitis (disorder)\n\u2022 Whiplash injury to neck (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+          "retrieved": [
+            {
+              "id": "condition-b048b228274888aa5f58",
+              "record_type": "condition",
+              "date": "2025-10-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Chronic kidney disease stage 2 (disorder). Start: 2025-10-30. Stop: not recorded.",
+              "text": "Chronic kidney disease stage 2 (disorder). Start: 2025-10-30. Stop: not recorded."
+            },
+            {
+              "id": "condition-7764fb41fd8c4f1e8ab1",
+              "record_type": "condition",
+              "date": "2021-09-16",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Fracture of bone (disorder). Start: 2021-09-16. Stop: 2021-10-28.",
+              "text": "Fracture of bone (disorder). Start: 2021-09-16. Stop: 2021-10-28."
+            },
+            {
+              "id": "condition-e147cc5ffa471cddb4e6",
+              "record_type": "condition",
+              "date": "2021-09-16",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Fracture of forearm (disorder). Start: 2021-09-16. Stop: 2021-10-28.",
+              "text": "Fracture of forearm (disorder). Start: 2021-09-16. Stop: 2021-10-28."
+            },
+            {
+              "id": "condition-2060fb8067290e42aa7f",
+              "record_type": "condition",
+              "date": "2023-11-16",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2023-11-16. Stop: 2026-01-29.",
+              "text": "Full-time employment (finding). Start: 2023-11-16. Stop: 2026-01-29."
+            },
+            {
+              "id": "condition-96c575e81a10bd0c959d",
+              "record_type": "condition",
+              "date": "2022-10-27",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2022-10-27. Stop: 2022-11-10.",
+              "text": "Gingivitis (disorder). Start: 2022-10-27. Stop: 2022-11-10."
+            },
+            {
+              "id": "condition-8a49a06f7401d80e92a8",
+              "record_type": "condition",
+              "date": "2023-05-11",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2023-05-11. Stop: 2023-05-25.",
+              "text": "Gingivitis (disorder). Start: 2023-05-11. Stop: 2023-05-25."
+            },
+            {
+              "id": "condition-8ced5be9187a39137ffd",
+              "record_type": "condition",
+              "date": "2023-12-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2023-12-21. Stop: 2024-01-04.",
+              "text": "Gingivitis (disorder). Start: 2023-12-21. Stop: 2024-01-04."
+            },
+            {
+              "id": "condition-b648f948bfa980a1c6d3",
+              "record_type": "condition",
+              "date": "2024-05-09",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2024-05-09. Stop: 2024-05-23.",
+              "text": "Gingivitis (disorder). Start: 2024-05-09. Stop: 2024-05-23."
+            },
+            {
+              "id": "condition-d46c87369412556105b8",
+              "record_type": "condition",
+              "date": "2024-11-07",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2024-11-07. Stop: 2024-11-28.",
+              "text": "Gingivitis (disorder). Start: 2024-11-07. Stop: 2024-11-28."
+            },
+            {
+              "id": "condition-d22d442fe6603416020e",
+              "record_type": "condition",
+              "date": "2024-11-08",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Injury of neck (disorder). Start: 2024-11-08. Stop: 2024-12-13.",
+              "text": "Injury of neck (disorder). Start: 2024-11-08. Stop: 2024-12-13."
+            },
+            {
+              "id": "condition-2b5e08653d34d2db3772",
+              "record_type": "condition",
+              "date": "2021-10-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2021-10-21. Stop: 2022-10-27.",
+              "text": "Medication review due (situation). Start: 2021-10-21. Stop: 2022-10-27."
+            },
+            {
+              "id": "condition-2e3f9a558b1ae156e0da",
+              "record_type": "condition",
+              "date": "2023-05-11",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-05-11. Stop: 2023-11-09.",
+              "text": "Medication review due (situation). Start: 2023-05-11. Stop: 2023-11-09."
+            },
+            {
+              "id": "condition-069d8f12b4ae7da453ef",
+              "record_type": "condition",
+              "date": "2023-11-16",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-11-16. Stop: 2023-12-07.",
+              "text": "Medication review due (situation). Start: 2023-11-16. Stop: 2023-12-07."
+            },
+            {
+              "id": "condition-913550699a7fac3fbd08",
+              "record_type": "condition",
+              "date": "2023-12-14",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-12-14. Stop: 2023-12-14.",
+              "text": "Medication review due (situation). Start: 2023-12-14. Stop: 2023-12-14."
+            },
+            {
+              "id": "condition-a5397e947753f2de6973",
+              "record_type": "condition",
+              "date": "2023-12-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-12-21. Stop: 2023-12-21.",
+              "text": "Medication review due (situation). Start: 2023-12-21. Stop: 2023-12-21."
+            },
+            {
+              "id": "condition-f5f9c68377870b67fdf4",
+              "record_type": "condition",
+              "date": "2024-05-09",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2024-05-09. Stop: 2025-05-01.",
+              "text": "Medication review due (situation). Start: 2024-05-09. Stop: 2025-05-01."
+            },
+            {
+              "id": "condition-53bfcce740401745c9b3",
+              "record_type": "condition",
+              "date": "2025-10-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2025-10-30. Stop: 2025-11-13.",
+              "text": "Medication review due (situation). Start: 2025-10-30. Stop: 2025-11-13."
+            },
+            {
+              "id": "condition-cd320f2bd8c4d33bf20a",
+              "record_type": "condition",
+              "date": "2026-01-29",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-01-29. Stop: 2026-01-29.",
+              "text": "Medication review due (situation). Start: 2026-01-29. Stop: 2026-01-29."
+            },
+            {
+              "id": "condition-0847cd36bf0843e2930d",
+              "record_type": "condition",
+              "date": "2026-04-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-04-30. Stop: 2026-04-30.",
+              "text": "Medication review due (situation). Start: 2026-04-30. Stop: 2026-04-30."
+            },
+            {
+              "id": "condition-aa03c66b43689f532ccd",
+              "record_type": "condition",
+              "date": "2025-10-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Microalbuminuria due to type 2 diabetes mellitus (disorder). Start: 2025-10-30. Stop: not recorded.",
+              "text": "Microalbuminuria due to type 2 diabetes mellitus (disorder). Start: 2025-10-30. Stop: not recorded."
+            },
+            {
+              "id": "condition-a051cd715f139c21f6fe",
+              "record_type": "condition",
+              "date": "2026-01-29",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Not in labor force (finding). Start: 2026-01-29. Stop: 2026-04-30.",
+              "text": "Not in labor force (finding). Start: 2026-01-29. Stop: 2026-04-30."
+            },
+            {
+              "id": "condition-7e97486ad7a07b7d721e",
+              "record_type": "condition",
+              "date": "2023-05-11",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2023-05-11. Stop: 2023-11-16.",
+              "text": "Part-time employment (finding). Start: 2023-05-11. Stop: 2023-11-16."
+            },
+            {
+              "id": "condition-d39b81dbbd7987a0da82",
+              "record_type": "condition",
+              "date": "2026-04-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2026-04-30. Stop: not recorded.",
+              "text": "Part-time employment (finding). Start: 2026-04-30. Stop: not recorded."
+            },
+            {
+              "id": "condition-b13080b6a0f9dd161a4c",
+              "record_type": "condition",
+              "date": "2021-10-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2021-10-21. Stop: 2022-10-27.",
+              "text": "Stress (finding). Start: 2021-10-21. Stop: 2022-10-27."
+            },
+            {
+              "id": "condition-17a688ce6b0246c331d1",
+              "record_type": "condition",
+              "date": "2023-05-11",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2023-05-11. Stop: 2023-11-02.",
+              "text": "Stress (finding). Start: 2023-05-11. Stop: 2023-11-02."
+            },
+            {
+              "id": "condition-08e10d5fed7a279a0951",
+              "record_type": "condition",
+              "date": "2023-12-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2023-12-21. Stop: 2025-05-01.",
+              "text": "Stress (finding). Start: 2023-12-21. Stop: 2025-05-01."
+            },
+            {
+              "id": "condition-49f7063c676a48036a29",
+              "record_type": "condition",
+              "date": "2025-10-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2025-10-30. Stop: not recorded.",
+              "text": "Stress (finding). Start: 2025-10-30. Stop: not recorded."
+            },
+            {
+              "id": "condition-2ebb1344e4340d4f2f05",
+              "record_type": "condition",
+              "date": "2021-10-21",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Victim of intimate partner abuse (finding). Start: 2021-10-21. Stop: 2023-05-11.",
+              "text": "Victim of intimate partner abuse (finding). Start: 2021-10-21. Stop: 2023-05-11."
+            },
+            {
+              "id": "condition-ff78376298c5089a8542",
+              "record_type": "condition",
+              "date": "2026-01-29",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Victim of intimate partner abuse (finding). Start: 2026-01-29. Stop: 2026-04-30.",
+              "text": "Victim of intimate partner abuse (finding). Start: 2026-01-29. Stop: 2026-04-30."
+            },
+            {
+              "id": "condition-d635ef014d1f863dac1c",
+              "record_type": "condition",
+              "date": "2023-11-30",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2023-11-30. Stop: 2023-12-18.",
+              "text": "Viral sinusitis (disorder). Start: 2023-11-30. Stop: 2023-12-18."
+            },
+            {
+              "id": "condition-8b3d8fa898c13783375e",
+              "record_type": "condition",
+              "date": "2024-11-08",
+              "patient_id": "6ae9aef0-43eb-80e2-8393-31814f9a52e9",
+              "score": null,
+              "snippet": "Whiplash injury to neck (disorder). Start: 2024-11-08. Stop: 2024-12-13.",
+              "text": "Whiplash injury to neck (disorder). Start: 2024-11-08. Stop: 2024-12-13."
+            }
+          ],
+          "cited_ids": [
+            "condition-b048b228274888aa5f58",
+            "condition-7764fb41fd8c4f1e8ab1",
+            "condition-e147cc5ffa471cddb4e6",
+            "condition-2060fb8067290e42aa7f",
+            "condition-96c575e81a10bd0c959d",
+            "condition-8a49a06f7401d80e92a8",
+            "condition-8ced5be9187a39137ffd",
+            "condition-b648f948bfa980a1c6d3",
+            "condition-d46c87369412556105b8",
+            "condition-d22d442fe6603416020e",
+            "condition-2b5e08653d34d2db3772",
+            "condition-2e3f9a558b1ae156e0da",
+            "condition-069d8f12b4ae7da453ef",
+            "condition-913550699a7fac3fbd08",
+            "condition-a5397e947753f2de6973",
+            "condition-f5f9c68377870b67fdf4",
+            "condition-53bfcce740401745c9b3",
+            "condition-cd320f2bd8c4d33bf20a",
+            "condition-0847cd36bf0843e2930d",
+            "condition-aa03c66b43689f532ccd",
+            "condition-a051cd715f139c21f6fe",
+            "condition-7e97486ad7a07b7d721e",
+            "condition-d39b81dbbd7987a0da82",
+            "condition-b13080b6a0f9dd161a4c",
+            "condition-17a688ce6b0246c331d1",
+            "condition-08e10d5fed7a279a0951",
+            "condition-49f7063c676a48036a29",
+            "condition-2ebb1344e4340d4f2f05",
+            "condition-ff78376298c5089a8542",
+            "condition-d635ef014d1f863dac1c",
+            "condition-8b3d8fa898c13783375e"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "6ae9aef0-43eb-80e2-8393-31814f9a52e9"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Chronic kidney disease stage 2 (disorder)",
+            "source_ids": [
+              "condition-b048b228274888aa5f58"
+            ]
+          },
+          {
+            "text": "Fracture of bone (disorder)",
+            "source_ids": [
+              "condition-7764fb41fd8c4f1e8ab1"
+            ]
+          },
+          {
+            "text": "Fracture of forearm (disorder)",
+            "source_ids": [
+              "condition-e147cc5ffa471cddb4e6"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-2060fb8067290e42aa7f"
+            ]
+          },
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-96c575e81a10bd0c959d",
+              "condition-8a49a06f7401d80e92a8",
+              "condition-8ced5be9187a39137ffd",
+              "condition-b648f948bfa980a1c6d3",
+              "condition-d46c87369412556105b8"
+            ]
+          },
+          {
+            "text": "Injury of neck (disorder)",
+            "source_ids": [
+              "condition-d22d442fe6603416020e"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-2b5e08653d34d2db3772",
+              "condition-2e3f9a558b1ae156e0da",
+              "condition-069d8f12b4ae7da453ef",
+              "condition-913550699a7fac3fbd08",
+              "condition-a5397e947753f2de6973",
+              "condition-f5f9c68377870b67fdf4",
+              "condition-53bfcce740401745c9b3",
+              "condition-cd320f2bd8c4d33bf20a",
+              "condition-0847cd36bf0843e2930d"
+            ]
+          },
+          {
+            "text": "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+            "source_ids": [
+              "condition-aa03c66b43689f532ccd"
+            ]
+          },
+          {
+            "text": "Not in labor force (finding)",
+            "source_ids": [
+              "condition-a051cd715f139c21f6fe"
+            ]
+          },
+          {
+            "text": "Part-time employment (finding)",
+            "source_ids": [
+              "condition-7e97486ad7a07b7d721e",
+              "condition-d39b81dbbd7987a0da82"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-b13080b6a0f9dd161a4c",
+              "condition-17a688ce6b0246c331d1",
+              "condition-08e10d5fed7a279a0951",
+              "condition-49f7063c676a48036a29"
+            ]
+          },
+          {
+            "text": "Victim of intimate partner abuse (finding)",
+            "source_ids": [
+              "condition-2ebb1344e4340d4f2f05",
+              "condition-ff78376298c5089a8542"
+            ]
+          },
+          {
+            "text": "Viral sinusitis (disorder)",
+            "source_ids": [
+              "condition-d635ef014d1f863dac1c"
+            ]
+          },
+          {
+            "text": "Whiplash injury to neck (disorder)",
+            "source_ids": [
+              "condition-8b3d8fa898c13783375e"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Chronic kidney disease stage 2 (disorder)",
+          "Fracture of bone (disorder)",
+          "Fracture of forearm (disorder)",
+          "Full-time employment (finding)",
+          "Gingivitis (disorder)",
+          "Injury of neck (disorder)",
+          "Medication review due (situation)",
+          "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+          "Not in labor force (finding)",
+          "Part-time employment (finding)",
+          "Stress (finding)",
+          "Victim of intimate partner abuse (finding)",
+          "Viral sinusitis (disorder)",
+          "Whiplash injury to neck (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.92
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "patient_name": "Glennie916 Dach178",
+      "question": "What medications is Glennie916 Dach178 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Active medications in the retained dataset (reference date 2026-08-05).\n\u2022 Hydrochlorothiazide 25 MG Oral Tablet",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+          "retrieved": [
+            {
+              "id": "medication-196220cf3baaf3c3e645",
+              "record_type": "medication",
+              "date": "2025-08-26",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2025-08-26T13:35:21Z. Stop: not recorded.",
+              "text": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2025-08-26T13:35:21Z. Stop: not recorded."
+            }
+          ],
+          "cited_ids": [
+            "medication-196220cf3baaf3c3e645"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "8e402592-bd71-991e-66a9-d8782b229bbd",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Hydrochlorothiazide 25 MG Oral Tablet",
+            "source_ids": [
+              "medication-196220cf3baaf3c3e645"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Hydrochlorothiazide 25 MG Oral Tablet"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.65
+    },
+    {
+      "mode": "patient",
+      "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+      "patient_name": "Glennie916 Dach178",
+      "question": "What conditions has Glennie916 Dach178 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Full-time employment (finding)\n\u2022 Limited social contact (finding)\n\u2022 Medication review due (situation)\n\u2022 Not in labor force (finding)\n\u2022 Social isolation (finding)\n\u2022 Stress (finding)\n\u2022 Viral sinusitis (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+          "retrieved": [
+            {
+              "id": "condition-134b2009319bb89fbcae",
+              "record_type": "condition",
+              "date": "2026-01-13",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2026-01-13. Stop: 2026-01-26.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2026-01-13. Stop: 2026-01-26."
+            },
+            {
+              "id": "condition-f833d8f613a483977d0b",
+              "record_type": "condition",
+              "date": "2025-08-26",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2025-08-26. Stop: not recorded.",
+              "text": "Full-time employment (finding). Start: 2025-08-26. Stop: not recorded."
+            },
+            {
+              "id": "condition-9452543ba1adea97c86a",
+              "record_type": "condition",
+              "date": "2024-08-20",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Limited social contact (finding). Start: 2024-08-20. Stop: not recorded.",
+              "text": "Limited social contact (finding). Start: 2024-08-20. Stop: not recorded."
+            },
+            {
+              "id": "condition-ee377532a737fd463418",
+              "record_type": "condition",
+              "date": "2023-08-15",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-08-15. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2023-08-15. Stop: not recorded."
+            },
+            {
+              "id": "condition-f9156a16ba628f785bbe",
+              "record_type": "condition",
+              "date": "2024-08-20",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Not in labor force (finding). Start: 2024-08-20. Stop: 2025-08-26.",
+              "text": "Not in labor force (finding). Start: 2024-08-20. Stop: 2025-08-26."
+            },
+            {
+              "id": "condition-7ede82c14fc6254081e2",
+              "record_type": "condition",
+              "date": "2023-08-15",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Social isolation (finding). Start: 2023-08-15. Stop: not recorded.",
+              "text": "Social isolation (finding). Start: 2023-08-15. Stop: not recorded."
+            },
+            {
+              "id": "condition-fd3d0d833920828c2b6b",
+              "record_type": "condition",
+              "date": "2022-08-09",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2022-08-09. Stop: 2024-08-20.",
+              "text": "Stress (finding). Start: 2022-08-09. Stop: 2024-08-20."
+            },
+            {
+              "id": "condition-a5b2476cfa27e1dd6701",
+              "record_type": "condition",
+              "date": "2025-08-26",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2025-08-26. Stop: not recorded.",
+              "text": "Stress (finding). Start: 2025-08-26. Stop: not recorded."
+            },
+            {
+              "id": "condition-611f2ac4319612e932b5",
+              "record_type": "condition",
+              "date": "2026-07-09",
+              "patient_id": "8e402592-bd71-991e-66a9-d8782b229bbd",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2026-07-09. Stop: 2026-08-02.",
+              "text": "Viral sinusitis (disorder). Start: 2026-07-09. Stop: 2026-08-02."
+            }
+          ],
+          "cited_ids": [
+            "condition-134b2009319bb89fbcae",
+            "condition-f833d8f613a483977d0b",
+            "condition-9452543ba1adea97c86a",
+            "condition-ee377532a737fd463418",
+            "condition-f9156a16ba628f785bbe",
+            "condition-7ede82c14fc6254081e2",
+            "condition-fd3d0d833920828c2b6b",
+            "condition-a5b2476cfa27e1dd6701",
+            "condition-611f2ac4319612e932b5"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "8e402592-bd71-991e-66a9-d8782b229bbd"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-134b2009319bb89fbcae"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-f833d8f613a483977d0b"
+            ]
+          },
+          {
+            "text": "Limited social contact (finding)",
+            "source_ids": [
+              "condition-9452543ba1adea97c86a"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-ee377532a737fd463418"
+            ]
+          },
+          {
+            "text": "Not in labor force (finding)",
+            "source_ids": [
+              "condition-f9156a16ba628f785bbe"
+            ]
+          },
+          {
+            "text": "Social isolation (finding)",
+            "source_ids": [
+              "condition-7ede82c14fc6254081e2"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-fd3d0d833920828c2b6b",
+              "condition-a5b2476cfa27e1dd6701"
+            ]
+          },
+          {
+            "text": "Viral sinusitis (disorder)",
+            "source_ids": [
+              "condition-611f2ac4319612e932b5"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute viral pharyngitis (disorder)",
+          "Full-time employment (finding)",
+          "Limited social contact (finding)",
+          "Medication review due (situation)",
+          "Not in labor force (finding)",
+          "Social isolation (finding)",
+          "Stress (finding)",
+          "Viral sinusitis (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.05
+    },
+    {
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "patient_name": "Lilian665 Barton704",
+      "question": "What medications is Lilian665 Barton704 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+        "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Active medications in the retained dataset (reference date 2026-08-05).\n\u2022 120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]\n\u2022 NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+          "retrieved": [
+            {
+              "id": "medication-d8fe10fe0fd1d434e170",
+              "record_type": "medication",
+              "date": "2026-07-31",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]. Start: 2026-07-31T11:52:21Z. Stop: not recorded.",
+              "text": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]. Start: 2026-07-31T11:52:21Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-f439af9c5549bd25d0cf",
+              "record_type": "medication",
+              "date": "2026-07-31",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]. Start: 2026-07-31T11:52:21Z. Stop: not recorded.",
+              "text": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]. Start: 2026-07-31T11:52:21Z. Stop: not recorded."
+            }
+          ],
+          "cited_ids": [
+            "medication-d8fe10fe0fd1d434e170",
+            "medication-f439af9c5549bd25d0cf"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+            "source_ids": [
+              "medication-d8fe10fe0fd1d434e170"
+            ]
+          },
+          {
+            "text": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+            "source_ids": [
+              "medication-f439af9c5549bd25d0cf"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+          "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.89
+    },
+    {
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "patient_name": "Lilian665 Barton704",
+      "question": "What conditions has Lilian665 Barton704 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Acute viral pharyngitis (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Part-time employment (finding)",
+        "Primary dental caries (disorder)",
+        "Reports of violence in the environment (finding)",
+        "Severe anxiety (panic) (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unemployed (finding)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute bronchitis (disorder)\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Body mass index 30+ - obesity (finding)\n\u2022 Full-time employment (finding)\n\u2022 Gingival disease (disorder)\n\u2022 Gingivitis (disorder)\n\u2022 Limited social contact (finding)\n\u2022 Medication review due (situation)\n\u2022 Normal pregnancy (finding)\n\u2022 Not in labor force (finding)\n\u2022 Part-time employment (finding)\n\u2022 Primary dental caries (disorder)\n\u2022 Reports of violence in the environment (finding)\n\u2022 Severe anxiety (panic) (finding)\n\u2022 Social isolation (finding)\n\u2022 Stress (finding)\n\u2022 Unemployed (finding)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+          "retrieved": [
+            {
+              "id": "condition-1c91d1412f109a3cc9da",
+              "record_type": "condition",
+              "date": "2026-07-14",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Acute bronchitis (disorder). Start: 2026-07-14. Stop: 2026-07-27.",
+              "text": "Acute bronchitis (disorder). Start: 2026-07-14. Stop: 2026-07-27."
+            },
+            {
+              "id": "condition-9bbfcf38016a45abce92",
+              "record_type": "condition",
+              "date": "2022-07-29",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2022-07-29. Stop: 2022-08-06.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2022-07-29. Stop: 2022-08-06."
+            },
+            {
+              "id": "condition-a5061309341a4d51e743",
+              "record_type": "condition",
+              "date": "2022-11-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2022-11-08. Stop: 2022-11-19.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2022-11-08. Stop: 2022-11-19."
+            },
+            {
+              "id": "condition-3bae76220577e49477ea",
+              "record_type": "condition",
+              "date": "2024-04-26",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Body mass index 30+ - obesity (finding). Start: 2024-04-26. Stop: not recorded.",
+              "text": "Body mass index 30+ - obesity (finding). Start: 2024-04-26. Stop: not recorded."
+            },
+            {
+              "id": "condition-e7b660738bce14f31276",
+              "record_type": "condition",
+              "date": "2024-04-26",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2024-04-26. Stop: 2026-05-08.",
+              "text": "Full-time employment (finding). Start: 2024-04-26. Stop: 2026-05-08."
+            },
+            {
+              "id": "condition-a89f694c1665c6184e53",
+              "record_type": "condition",
+              "date": "2026-07-24",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2026-07-24. Stop: not recorded.",
+              "text": "Full-time employment (finding). Start: 2026-07-24. Stop: not recorded."
+            },
+            {
+              "id": "condition-65416460e99a9eac033a",
+              "record_type": "condition",
+              "date": "2022-07-22",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2022-07-22. Stop: 2022-07-22.",
+              "text": "Gingival disease (disorder). Start: 2022-07-22. Stop: 2022-07-22."
+            },
+            {
+              "id": "condition-09611bffb2ccf0345b23",
+              "record_type": "condition",
+              "date": "2023-05-05",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2023-05-05. Stop: 2023-05-05.",
+              "text": "Gingival disease (disorder). Start: 2023-05-05. Stop: 2023-05-05."
+            },
+            {
+              "id": "condition-4a0a1c50d801f7aa57b9",
+              "record_type": "condition",
+              "date": "2022-04-15",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2022-04-15. Stop: 2022-04-29.",
+              "text": "Gingivitis (disorder). Start: 2022-04-15. Stop: 2022-04-29."
+            },
+            {
+              "id": "condition-1c34484989c5dfa313f3",
+              "record_type": "condition",
+              "date": "2022-07-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2022-07-08. Stop: 2022-07-22.",
+              "text": "Gingivitis (disorder). Start: 2022-07-08. Stop: 2022-07-22."
+            },
+            {
+              "id": "condition-9529c27ea1bf488610e8",
+              "record_type": "condition",
+              "date": "2023-04-21",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2023-04-21. Stop: 2023-05-05.",
+              "text": "Gingivitis (disorder). Start: 2023-04-21. Stop: 2023-05-05."
+            },
+            {
+              "id": "condition-ac5ec87291bbc568bfb4",
+              "record_type": "condition",
+              "date": "2026-05-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2026-05-08. Stop: 2026-05-22.",
+              "text": "Gingivitis (disorder). Start: 2026-05-08. Stop: 2026-05-22."
+            },
+            {
+              "id": "condition-b2af193155d6d16f18e3",
+              "record_type": "condition",
+              "date": "2022-07-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Limited social contact (finding). Start: 2022-07-08. Stop: 2022-11-18.",
+              "text": "Limited social contact (finding). Start: 2022-07-08. Stop: 2022-11-18."
+            },
+            {
+              "id": "condition-22840a55fe053c185efd",
+              "record_type": "condition",
+              "date": "2022-04-15",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-04-15. Stop: 2022-07-15.",
+              "text": "Medication review due (situation). Start: 2022-04-15. Stop: 2022-07-15."
+            },
+            {
+              "id": "condition-21ae2ff71fc74ee4c1a9",
+              "record_type": "condition",
+              "date": "2022-11-18",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-11-18. Stop: 2022-11-18.",
+              "text": "Medication review due (situation). Start: 2022-11-18. Stop: 2022-11-18."
+            },
+            {
+              "id": "condition-2b520535de06ef32f972",
+              "record_type": "condition",
+              "date": "2022-11-25",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-11-25. Stop: 2022-11-25.",
+              "text": "Medication review due (situation). Start: 2022-11-25. Stop: 2022-11-25."
+            },
+            {
+              "id": "condition-754d32e03bab3ef31287",
+              "record_type": "condition",
+              "date": "2023-04-21",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-04-21. Stop: 2023-04-21.",
+              "text": "Medication review due (situation). Start: 2023-04-21. Stop: 2023-04-21."
+            },
+            {
+              "id": "condition-2a51a4aaf362920fcec6",
+              "record_type": "condition",
+              "date": "2024-04-26",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2024-04-26. Stop: 2024-04-26.",
+              "text": "Medication review due (situation). Start: 2024-04-26. Stop: 2024-04-26."
+            },
+            {
+              "id": "condition-e4a6fc2a5a6ca4692dad",
+              "record_type": "condition",
+              "date": "2025-05-02",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2025-05-02. Stop: 2025-05-02.",
+              "text": "Medication review due (situation). Start: 2025-05-02. Stop: 2025-05-02."
+            },
+            {
+              "id": "condition-afd37fbbfe8f64cd3c37",
+              "record_type": "condition",
+              "date": "2026-05-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-05-08. Stop: 2026-05-08.",
+              "text": "Medication review due (situation). Start: 2026-05-08. Stop: 2026-05-08."
+            },
+            {
+              "id": "condition-4a383b2105723363d19a",
+              "record_type": "condition",
+              "date": "2026-07-24",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-07-24. Stop: 2026-07-24.",
+              "text": "Medication review due (situation). Start: 2026-07-24. Stop: 2026-07-24."
+            },
+            {
+              "id": "condition-52cc8720142bedd32ca5",
+              "record_type": "condition",
+              "date": "2026-07-31",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-07-31. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2026-07-31. Stop: not recorded."
+            },
+            {
+              "id": "condition-b72679738d6271abfc71",
+              "record_type": "condition",
+              "date": "2023-12-15",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Normal pregnancy (finding). Start: 2023-12-15. Stop: 2024-07-26.",
+              "text": "Normal pregnancy (finding). Start: 2023-12-15. Stop: 2024-07-26."
+            },
+            {
+              "id": "condition-9c640c3e5b74e43e7679",
+              "record_type": "condition",
+              "date": "2023-04-21",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Not in labor force (finding). Start: 2023-04-21. Stop: 2024-04-26.",
+              "text": "Not in labor force (finding). Start: 2023-04-21. Stop: 2024-04-26."
+            },
+            {
+              "id": "condition-4ab3b4d4fcdd0c2acd2f",
+              "record_type": "condition",
+              "date": "2022-04-15",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2022-04-15. Stop: 2022-07-08.",
+              "text": "Part-time employment (finding). Start: 2022-04-15. Stop: 2022-07-08."
+            },
+            {
+              "id": "condition-414f03dc2530517a8d75",
+              "record_type": "condition",
+              "date": "2026-05-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2026-05-08. Stop: 2026-07-24.",
+              "text": "Part-time employment (finding). Start: 2026-05-08. Stop: 2026-07-24."
+            },
+            {
+              "id": "condition-8a474f0d02de8ac53e79",
+              "record_type": "condition",
+              "date": "2023-05-05",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Primary dental caries (disorder). Start: 2023-05-05. Stop: 2023-05-05.",
+              "text": "Primary dental caries (disorder). Start: 2023-05-05. Stop: 2023-05-05."
+            },
+            {
+              "id": "condition-60be0e2bd862c2b16957",
+              "record_type": "condition",
+              "date": "2026-05-22",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Primary dental caries (disorder). Start: 2026-05-22. Stop: 2026-05-22.",
+              "text": "Primary dental caries (disorder). Start: 2026-05-22. Stop: 2026-05-22."
+            },
+            {
+              "id": "condition-73a4bd2110825023ce21",
+              "record_type": "condition",
+              "date": "2022-11-18",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Reports of violence in the environment (finding). Start: 2022-11-18. Stop: 2023-04-21.",
+              "text": "Reports of violence in the environment (finding). Start: 2022-11-18. Stop: 2023-04-21."
+            },
+            {
+              "id": "condition-889d6f1e9ac42cf83c5c",
+              "record_type": "condition",
+              "date": "2026-05-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Severe anxiety (panic) (finding). Start: 2026-05-08. Stop: 2026-07-24.",
+              "text": "Severe anxiety (panic) (finding). Start: 2026-05-08. Stop: 2026-07-24."
+            },
+            {
+              "id": "condition-025162c5408258063e50",
+              "record_type": "condition",
+              "date": "2025-05-02",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Social isolation (finding). Start: 2025-05-02. Stop: 2026-05-08.",
+              "text": "Social isolation (finding). Start: 2025-05-02. Stop: 2026-05-08."
+            },
+            {
+              "id": "condition-f25dbd9b5cbb37e1c0c4",
+              "record_type": "condition",
+              "date": "2022-07-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2022-07-08. Stop: 2023-04-21.",
+              "text": "Stress (finding). Start: 2022-07-08. Stop: 2023-04-21."
+            },
+            {
+              "id": "condition-9e3992338ffa240fadf3",
+              "record_type": "condition",
+              "date": "2026-05-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2026-05-08. Stop: not recorded.",
+              "text": "Stress (finding). Start: 2026-05-08. Stop: not recorded."
+            },
+            {
+              "id": "condition-b58f6d4fd1a4e6b15167",
+              "record_type": "condition",
+              "date": "2022-07-08",
+              "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+              "score": null,
+              "snippet": "Unemployed (finding). Start: 2022-07-08. Stop: 2023-04-21.",
+              "text": "Unemployed (finding). Start: 2022-07-08. Stop: 2023-04-21."
+            }
+          ],
+          "cited_ids": [
+            "condition-1c91d1412f109a3cc9da",
+            "condition-9bbfcf38016a45abce92",
+            "condition-a5061309341a4d51e743",
+            "condition-3bae76220577e49477ea",
+            "condition-e7b660738bce14f31276",
+            "condition-a89f694c1665c6184e53",
+            "condition-65416460e99a9eac033a",
+            "condition-09611bffb2ccf0345b23",
+            "condition-4a0a1c50d801f7aa57b9",
+            "condition-1c34484989c5dfa313f3",
+            "condition-9529c27ea1bf488610e8",
+            "condition-ac5ec87291bbc568bfb4",
+            "condition-b2af193155d6d16f18e3",
+            "condition-22840a55fe053c185efd",
+            "condition-21ae2ff71fc74ee4c1a9",
+            "condition-2b520535de06ef32f972",
+            "condition-754d32e03bab3ef31287",
+            "condition-2a51a4aaf362920fcec6",
+            "condition-e4a6fc2a5a6ca4692dad",
+            "condition-afd37fbbfe8f64cd3c37",
+            "condition-4a383b2105723363d19a",
+            "condition-52cc8720142bedd32ca5",
+            "condition-b72679738d6271abfc71",
+            "condition-9c640c3e5b74e43e7679",
+            "condition-4ab3b4d4fcdd0c2acd2f",
+            "condition-414f03dc2530517a8d75",
+            "condition-8a474f0d02de8ac53e79",
+            "condition-60be0e2bd862c2b16957",
+            "condition-73a4bd2110825023ce21",
+            "condition-889d6f1e9ac42cf83c5c",
+            "condition-025162c5408258063e50",
+            "condition-f25dbd9b5cbb37e1c0c4",
+            "condition-9e3992338ffa240fadf3",
+            "condition-b58f6d4fd1a4e6b15167"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "3510e7c6-237f-d9b5-d0f6-75771d27ee31"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute bronchitis (disorder)",
+            "source_ids": [
+              "condition-1c91d1412f109a3cc9da"
+            ]
+          },
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-9bbfcf38016a45abce92",
+              "condition-a5061309341a4d51e743"
+            ]
+          },
+          {
+            "text": "Body mass index 30+ - obesity (finding)",
+            "source_ids": [
+              "condition-3bae76220577e49477ea"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-e7b660738bce14f31276",
+              "condition-a89f694c1665c6184e53"
+            ]
+          },
+          {
+            "text": "Gingival disease (disorder)",
+            "source_ids": [
+              "condition-65416460e99a9eac033a",
+              "condition-09611bffb2ccf0345b23"
+            ]
+          },
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-4a0a1c50d801f7aa57b9",
+              "condition-1c34484989c5dfa313f3",
+              "condition-9529c27ea1bf488610e8",
+              "condition-ac5ec87291bbc568bfb4"
+            ]
+          },
+          {
+            "text": "Limited social contact (finding)",
+            "source_ids": [
+              "condition-b2af193155d6d16f18e3"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-22840a55fe053c185efd",
+              "condition-21ae2ff71fc74ee4c1a9",
+              "condition-2b520535de06ef32f972",
+              "condition-754d32e03bab3ef31287",
+              "condition-2a51a4aaf362920fcec6",
+              "condition-e4a6fc2a5a6ca4692dad",
+              "condition-afd37fbbfe8f64cd3c37",
+              "condition-4a383b2105723363d19a",
+              "condition-52cc8720142bedd32ca5"
+            ]
+          },
+          {
+            "text": "Normal pregnancy (finding)",
+            "source_ids": [
+              "condition-b72679738d6271abfc71"
+            ]
+          },
+          {
+            "text": "Not in labor force (finding)",
+            "source_ids": [
+              "condition-9c640c3e5b74e43e7679"
+            ]
+          },
+          {
+            "text": "Part-time employment (finding)",
+            "source_ids": [
+              "condition-4ab3b4d4fcdd0c2acd2f",
+              "condition-414f03dc2530517a8d75"
+            ]
+          },
+          {
+            "text": "Primary dental caries (disorder)",
+            "source_ids": [
+              "condition-8a474f0d02de8ac53e79",
+              "condition-60be0e2bd862c2b16957"
+            ]
+          },
+          {
+            "text": "Reports of violence in the environment (finding)",
+            "source_ids": [
+              "condition-73a4bd2110825023ce21"
+            ]
+          },
+          {
+            "text": "Severe anxiety (panic) (finding)",
+            "source_ids": [
+              "condition-889d6f1e9ac42cf83c5c"
+            ]
+          },
+          {
+            "text": "Social isolation (finding)",
+            "source_ids": [
+              "condition-025162c5408258063e50"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-f25dbd9b5cbb37e1c0c4",
+              "condition-9e3992338ffa240fadf3"
+            ]
+          },
+          {
+            "text": "Unemployed (finding)",
+            "source_ids": [
+              "condition-b58f6d4fd1a4e6b15167"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute bronchitis (disorder)",
+          "Acute viral pharyngitis (disorder)",
+          "Body mass index 30+ - obesity (finding)",
+          "Full-time employment (finding)",
+          "Gingival disease (disorder)",
+          "Gingivitis (disorder)",
+          "Limited social contact (finding)",
+          "Medication review due (situation)",
+          "Normal pregnancy (finding)",
+          "Not in labor force (finding)",
+          "Part-time employment (finding)",
+          "Primary dental caries (disorder)",
+          "Reports of violence in the environment (finding)",
+          "Severe anxiety (panic) (finding)",
+          "Social isolation (finding)",
+          "Stress (finding)",
+          "Unemployed (finding)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.5
+    },
+    {
+      "mode": "patient",
+      "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+      "patient_name": "Josette398 Rohan584",
+      "question": "What medications is Josette398 Rohan584 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": null,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "No active medications were found in the retained dataset for this patient. Older records may be absent.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "244f5689-e882-560e-0cc5-60469800220b",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "no_records",
+        "items": [],
+        "result": null
+      },
+      "latency_ms": 1.98
+    },
+    {
+      "mode": "patient",
+      "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+      "patient_name": "Josette398 Rohan584",
+      "question": "What conditions has Josette398 Rohan584 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Part-time employment (finding)",
+        "Reports of violence in the environment (finding)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Full-time employment (finding)\n\u2022 Gingival disease (disorder)\n\u2022 Gingivitis (disorder)\n\u2022 Limited social contact (finding)\n\u2022 Medication review due (situation)\n\u2022 Part-time employment (finding)\n\u2022 Reports of violence in the environment (finding)\n\u2022 Stress (finding)\n\u2022 Unhealthy alcohol drinking behavior (finding)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+          "retrieved": [
+            {
+              "id": "condition-b003bacdd161d8ace5d8",
+              "record_type": "condition",
+              "date": "2022-12-30",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2022-12-30. Stop: 2023-01-06.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2022-12-30. Stop: 2023-01-06."
+            },
+            {
+              "id": "condition-977353350f1976a0d00c",
+              "record_type": "condition",
+              "date": "2024-09-17",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2024-09-17. Stop: not recorded.",
+              "text": "Full-time employment (finding). Start: 2024-09-17. Stop: not recorded."
+            },
+            {
+              "id": "condition-e520e6dc267da7f32b72",
+              "record_type": "condition",
+              "date": "2022-09-20",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2022-09-20. Stop: 2022-09-21.",
+              "text": "Gingival disease (disorder). Start: 2022-09-20. Stop: 2022-09-21."
+            },
+            {
+              "id": "condition-b1a36bd32e91f5e602b6",
+              "record_type": "condition",
+              "date": "2021-08-31",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2021-08-31. Stop: 2021-09-14.",
+              "text": "Gingivitis (disorder). Start: 2021-08-31. Stop: 2021-09-14."
+            },
+            {
+              "id": "condition-e42551040f86fbf49077",
+              "record_type": "condition",
+              "date": "2022-09-06",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2022-09-06. Stop: 2022-09-21.",
+              "text": "Gingivitis (disorder). Start: 2022-09-06. Stop: 2022-09-21."
+            },
+            {
+              "id": "condition-a3ccae92dd8d94d75979",
+              "record_type": "condition",
+              "date": "2022-09-06",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Limited social contact (finding). Start: 2022-09-06. Stop: 2023-09-12.",
+              "text": "Limited social contact (finding). Start: 2022-09-06. Stop: 2023-09-12."
+            },
+            {
+              "id": "condition-39b1858e075a3aa64958",
+              "record_type": "condition",
+              "date": "2022-09-06",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-09-06. Stop: 2022-09-06.",
+              "text": "Medication review due (situation). Start: 2022-09-06. Stop: 2022-09-06."
+            },
+            {
+              "id": "condition-c6bafc0d2a3250688d76",
+              "record_type": "condition",
+              "date": "2023-09-12",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-09-12. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2023-09-12. Stop: not recorded."
+            },
+            {
+              "id": "condition-2e7d4aa91f0a7fd84a8f",
+              "record_type": "condition",
+              "date": "2023-09-12",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2023-09-12. Stop: 2024-09-17.",
+              "text": "Part-time employment (finding). Start: 2023-09-12. Stop: 2024-09-17."
+            },
+            {
+              "id": "condition-97c9e5f8dc0389a52165",
+              "record_type": "condition",
+              "date": "2021-08-31",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Reports of violence in the environment (finding). Start: 2021-08-31. Stop: 2022-09-06.",
+              "text": "Reports of violence in the environment (finding). Start: 2021-08-31. Stop: 2022-09-06."
+            },
+            {
+              "id": "condition-50fe16567f9871b929f0",
+              "record_type": "condition",
+              "date": "2024-09-17",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2024-09-17. Stop: 2025-09-23.",
+              "text": "Stress (finding). Start: 2024-09-17. Stop: 2025-09-23."
+            },
+            {
+              "id": "condition-26978fe8ab0c5f80a342",
+              "record_type": "condition",
+              "date": "2023-09-12",
+              "patient_id": "244f5689-e882-560e-0cc5-60469800220b",
+              "score": null,
+              "snippet": "Unhealthy alcohol drinking behavior (finding). Start: 2023-09-12. Stop: 2024-09-17.",
+              "text": "Unhealthy alcohol drinking behavior (finding). Start: 2023-09-12. Stop: 2024-09-17."
+            }
+          ],
+          "cited_ids": [
+            "condition-b003bacdd161d8ace5d8",
+            "condition-977353350f1976a0d00c",
+            "condition-e520e6dc267da7f32b72",
+            "condition-b1a36bd32e91f5e602b6",
+            "condition-e42551040f86fbf49077",
+            "condition-a3ccae92dd8d94d75979",
+            "condition-39b1858e075a3aa64958",
+            "condition-c6bafc0d2a3250688d76",
+            "condition-2e7d4aa91f0a7fd84a8f",
+            "condition-97c9e5f8dc0389a52165",
+            "condition-50fe16567f9871b929f0",
+            "condition-26978fe8ab0c5f80a342"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "244f5689-e882-560e-0cc5-60469800220b"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-b003bacdd161d8ace5d8"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-977353350f1976a0d00c"
+            ]
+          },
+          {
+            "text": "Gingival disease (disorder)",
+            "source_ids": [
+              "condition-e520e6dc267da7f32b72"
+            ]
+          },
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-b1a36bd32e91f5e602b6",
+              "condition-e42551040f86fbf49077"
+            ]
+          },
+          {
+            "text": "Limited social contact (finding)",
+            "source_ids": [
+              "condition-a3ccae92dd8d94d75979"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-39b1858e075a3aa64958",
+              "condition-c6bafc0d2a3250688d76"
+            ]
+          },
+          {
+            "text": "Part-time employment (finding)",
+            "source_ids": [
+              "condition-2e7d4aa91f0a7fd84a8f"
+            ]
+          },
+          {
+            "text": "Reports of violence in the environment (finding)",
+            "source_ids": [
+              "condition-97c9e5f8dc0389a52165"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-50fe16567f9871b929f0"
+            ]
+          },
+          {
+            "text": "Unhealthy alcohol drinking behavior (finding)",
+            "source_ids": [
+              "condition-26978fe8ab0c5f80a342"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute viral pharyngitis (disorder)",
+          "Full-time employment (finding)",
+          "Gingival disease (disorder)",
+          "Gingivitis (disorder)",
+          "Limited social contact (finding)",
+          "Medication review due (situation)",
+          "Part-time employment (finding)",
+          "Reports of violence in the environment (finding)",
+          "Stress (finding)",
+          "Unhealthy alcohol drinking behavior (finding)"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.64
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+      "patient_name": "Windy313 Rowe323",
+      "question": "What medications is Windy313 Rowe323 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": null,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "No active medications were found in the retained dataset for this patient. Older records may be absent.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "no_records",
+        "items": [],
+        "result": null
+      },
+      "latency_ms": 1.91
+    },
+    {
+      "mode": "patient",
+      "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+      "patient_name": "Windy313 Rowe323",
+      "question": "What conditions has Windy313 Rowe323 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Gingivitis (disorder)",
+        "Laceration - injury (disorder)",
+        "Laceration of foot (disorder)",
+        "Medication review due (situation)",
+        "Otitis media (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Gingivitis (disorder)\n\u2022 Laceration - injury (disorder)\n\u2022 Laceration of foot (disorder)\n\u2022 Medication review due (situation)\n\u2022 Otitis media (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+          "retrieved": [
+            {
+              "id": "condition-5cb66e141ba9d214e274",
+              "record_type": "condition",
+              "date": "2024-02-01",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2024-02-01. Stop: 2024-02-15.",
+              "text": "Gingivitis (disorder). Start: 2024-02-01. Stop: 2024-02-15."
+            },
+            {
+              "id": "condition-a3e8aa304a8db52d279e",
+              "record_type": "condition",
+              "date": "2025-02-06",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2025-02-06. Stop: 2025-02-20.",
+              "text": "Gingivitis (disorder). Start: 2025-02-06. Stop: 2025-02-20."
+            },
+            {
+              "id": "condition-d1ecd96a439c59224f12",
+              "record_type": "condition",
+              "date": "2025-10-06",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Laceration - injury (disorder). Start: 2025-10-06. Stop: 2025-11-02.",
+              "text": "Laceration - injury (disorder). Start: 2025-10-06. Stop: 2025-11-02."
+            },
+            {
+              "id": "condition-4eec985446f541c06389",
+              "record_type": "condition",
+              "date": "2025-10-06",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Laceration of foot (disorder). Start: 2025-10-06. Stop: 2025-11-02.",
+              "text": "Laceration of foot (disorder). Start: 2025-10-06. Stop: 2025-11-02."
+            },
+            {
+              "id": "condition-f9013abb980bc85a556d",
+              "record_type": "condition",
+              "date": "2023-01-26",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-01-26. Stop: 2024-02-01.",
+              "text": "Medication review due (situation). Start: 2023-01-26. Stop: 2024-02-01."
+            },
+            {
+              "id": "condition-54ded59b6a3059556944",
+              "record_type": "condition",
+              "date": "2025-02-06",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2025-02-06. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2025-02-06. Stop: not recorded."
+            },
+            {
+              "id": "condition-1decb87de50fb921b55c",
+              "record_type": "condition",
+              "date": "2023-11-30",
+              "patient_id": "1cf52a1b-318f-d9e1-d19a-d4ab80288623",
+              "score": null,
+              "snippet": "Otitis media (disorder). Start: 2023-11-30. Stop: 2024-02-01.",
+              "text": "Otitis media (disorder). Start: 2023-11-30. Stop: 2024-02-01."
+            }
+          ],
+          "cited_ids": [
+            "condition-5cb66e141ba9d214e274",
+            "condition-a3e8aa304a8db52d279e",
+            "condition-d1ecd96a439c59224f12",
+            "condition-4eec985446f541c06389",
+            "condition-f9013abb980bc85a556d",
+            "condition-54ded59b6a3059556944",
+            "condition-1decb87de50fb921b55c"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "1cf52a1b-318f-d9e1-d19a-d4ab80288623"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-5cb66e141ba9d214e274",
+              "condition-a3e8aa304a8db52d279e"
+            ]
+          },
+          {
+            "text": "Laceration - injury (disorder)",
+            "source_ids": [
+              "condition-d1ecd96a439c59224f12"
+            ]
+          },
+          {
+            "text": "Laceration of foot (disorder)",
+            "source_ids": [
+              "condition-4eec985446f541c06389"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-f9013abb980bc85a556d",
+              "condition-54ded59b6a3059556944"
+            ]
+          },
+          {
+            "text": "Otitis media (disorder)",
+            "source_ids": [
+              "condition-1decb87de50fb921b55c"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Gingivitis (disorder)",
+          "Laceration - injury (disorder)",
+          "Laceration of foot (disorder)",
+          "Medication review due (situation)",
+          "Otitis media (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.16
+    },
+    {
+      "mode": "patient",
+      "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+      "patient_name": "Seema671 Corwin846",
+      "question": "What medications is Seema671 Corwin846 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": null,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "No active medications were found in the retained dataset for this patient. Older records may be absent.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "de73e575-898e-b5a8-3983-9df9ef3192dc",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "no_records",
+        "items": [],
+        "result": null
+      },
+      "latency_ms": 2.43
+    },
+    {
+      "mode": "patient",
+      "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+      "patient_name": "Seema671 Corwin846",
+      "question": "What conditions has Seema671 Corwin846 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute bronchitis (disorder)",
+        "Acute viral pharyngitis (disorder)",
+        "Gingival disease (disorder)",
+        "Medication review due (situation)",
+        "Streptococcal sore throat (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute bronchitis (disorder)\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Gingival disease (disorder)\n\u2022 Medication review due (situation)\n\u2022 Streptococcal sore throat (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+          "retrieved": [
+            {
+              "id": "condition-bd14d940904f2e3863a7",
+              "record_type": "condition",
+              "date": "2023-09-10",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Acute bronchitis (disorder). Start: 2023-09-10. Stop: 2023-09-24.",
+              "text": "Acute bronchitis (disorder). Start: 2023-09-10. Stop: 2023-09-24."
+            },
+            {
+              "id": "condition-46f759bf0b369921c727",
+              "record_type": "condition",
+              "date": "2023-09-10",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2023-09-10. Stop: 2023-09-18.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2023-09-10. Stop: 2023-09-18."
+            },
+            {
+              "id": "condition-843aba38b4e04b91edba",
+              "record_type": "condition",
+              "date": "2024-07-04",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2024-07-04. Stop: 2024-07-04.",
+              "text": "Gingival disease (disorder). Start: 2024-07-04. Stop: 2024-07-04."
+            },
+            {
+              "id": "condition-1a0f6ae60fabe1aea3d3",
+              "record_type": "condition",
+              "date": "2021-09-30",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2021-09-30. Stop: 2021-09-30.",
+              "text": "Medication review due (situation). Start: 2021-09-30. Stop: 2021-09-30."
+            },
+            {
+              "id": "condition-009571eeba891b0cebce",
+              "record_type": "condition",
+              "date": "2021-12-30",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2021-12-30. Stop: 2022-12-29.",
+              "text": "Medication review due (situation). Start: 2021-12-30. Stop: 2022-12-29."
+            },
+            {
+              "id": "condition-8af34f34aecda8c514f6",
+              "record_type": "condition",
+              "date": "2023-06-29",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-06-29. Stop: 2023-09-21.",
+              "text": "Medication review due (situation). Start: 2023-06-29. Stop: 2023-09-21."
+            },
+            {
+              "id": "condition-bf57573a14d48f4f81a3",
+              "record_type": "condition",
+              "date": "2023-12-28",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-12-28. Stop: 2024-06-27.",
+              "text": "Medication review due (situation). Start: 2023-12-28. Stop: 2024-06-27."
+            },
+            {
+              "id": "condition-800f9e2779beaa491f06",
+              "record_type": "condition",
+              "date": "2024-12-26",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2024-12-26. Stop: 2024-12-26.",
+              "text": "Medication review due (situation). Start: 2024-12-26. Stop: 2024-12-26."
+            },
+            {
+              "id": "condition-81c4b8318a5ad6aa7da1",
+              "record_type": "condition",
+              "date": "2026-01-01",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-01-01. Stop: 2026-01-01.",
+              "text": "Medication review due (situation). Start: 2026-01-01. Stop: 2026-01-01."
+            },
+            {
+              "id": "condition-9411fd01eb41399fee1c",
+              "record_type": "condition",
+              "date": "2024-07-18",
+              "patient_id": "de73e575-898e-b5a8-3983-9df9ef3192dc",
+              "score": null,
+              "snippet": "Streptococcal sore throat (disorder). Start: 2024-07-18. Stop: 2024-07-30.",
+              "text": "Streptococcal sore throat (disorder). Start: 2024-07-18. Stop: 2024-07-30."
+            }
+          ],
+          "cited_ids": [
+            "condition-bd14d940904f2e3863a7",
+            "condition-46f759bf0b369921c727",
+            "condition-843aba38b4e04b91edba",
+            "condition-1a0f6ae60fabe1aea3d3",
+            "condition-009571eeba891b0cebce",
+            "condition-8af34f34aecda8c514f6",
+            "condition-bf57573a14d48f4f81a3",
+            "condition-800f9e2779beaa491f06",
+            "condition-81c4b8318a5ad6aa7da1",
+            "condition-9411fd01eb41399fee1c"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "de73e575-898e-b5a8-3983-9df9ef3192dc"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute bronchitis (disorder)",
+            "source_ids": [
+              "condition-bd14d940904f2e3863a7"
+            ]
+          },
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-46f759bf0b369921c727"
+            ]
+          },
+          {
+            "text": "Gingival disease (disorder)",
+            "source_ids": [
+              "condition-843aba38b4e04b91edba"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-1a0f6ae60fabe1aea3d3",
+              "condition-009571eeba891b0cebce",
+              "condition-8af34f34aecda8c514f6",
+              "condition-bf57573a14d48f4f81a3",
+              "condition-800f9e2779beaa491f06",
+              "condition-81c4b8318a5ad6aa7da1"
+            ]
+          },
+          {
+            "text": "Streptococcal sore throat (disorder)",
+            "source_ids": [
+              "condition-9411fd01eb41399fee1c"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute bronchitis (disorder)",
+          "Acute viral pharyngitis (disorder)",
+          "Gingival disease (disorder)",
+          "Medication review due (situation)",
+          "Streptococcal sore throat (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.11
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "patient_name": "Daria61 Jones311",
+      "question": "What medications is Daria61 Jones311 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "Hydrochlorothiazide 25 MG Oral Tablet",
+        "amLODIPine 2.5 MG Oral Tablet"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Active medications in the retained dataset (reference date 2026-08-05).\n\u2022 Hydrochlorothiazide 25 MG Oral Tablet\n\u2022 amLODIPine 2.5 MG Oral Tablet",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+          "retrieved": [
+            {
+              "id": "medication-6f5c0e4f18b1fc3671e1",
+              "record_type": "medication",
+              "date": "2026-03-03",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2026-03-03T22:25:49Z. Stop: not recorded.",
+              "text": "Hydrochlorothiazide 25 MG Oral Tablet. Start: 2026-03-03T22:25:49Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-a11bc9879dfc94ea5f40",
+              "record_type": "medication",
+              "date": "2026-03-03",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "amLODIPine 2.5 MG Oral Tablet. Start: 2026-03-03T22:25:49Z. Stop: not recorded.",
+              "text": "amLODIPine 2.5 MG Oral Tablet. Start: 2026-03-03T22:25:49Z. Stop: not recorded."
+            }
+          ],
+          "cited_ids": [
+            "medication-6f5c0e4f18b1fc3671e1",
+            "medication-a11bc9879dfc94ea5f40"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Hydrochlorothiazide 25 MG Oral Tablet",
+            "source_ids": [
+              "medication-6f5c0e4f18b1fc3671e1"
+            ]
+          },
+          {
+            "text": "amLODIPine 2.5 MG Oral Tablet",
+            "source_ids": [
+              "medication-a11bc9879dfc94ea5f40"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Hydrochlorothiazide 25 MG Oral Tablet",
+          "amLODIPine 2.5 MG Oral Tablet"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.01
+    },
+    {
+      "mode": "patient",
+      "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+      "patient_name": "Daria61 Jones311",
+      "question": "What conditions has Daria61 Jones311 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Burn injury (morphologic abnormality)",
+        "Essential hypertension (disorder)",
+        "Full-time employment (finding)",
+        "Gingivitis (disorder)",
+        "Medication review due (situation)",
+        "Metabolic syndrome X (disorder)",
+        "Normal pregnancy (finding)",
+        "Not in labor force (finding)",
+        "Partial thickness burn (disorder)",
+        "Stress (finding)",
+        "Unhealthy alcohol drinking behavior (finding)",
+        "Victim of intimate partner abuse (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Burn injury (morphologic abnormality)\n\u2022 Essential hypertension (disorder)\n\u2022 Full-time employment (finding)\n\u2022 Gingivitis (disorder)\n\u2022 Medication review due (situation)\n\u2022 Metabolic syndrome X (disorder)\n\u2022 Normal pregnancy (finding)\n\u2022 Not in labor force (finding)\n\u2022 Partial thickness burn (disorder)\n\u2022 Stress (finding)\n\u2022 Unhealthy alcohol drinking behavior (finding)\n\u2022 Victim of intimate partner abuse (finding)\n\u2022 Viral sinusitis (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+          "retrieved": [
+            {
+              "id": "condition-a5bdfef0b04d2d2440a9",
+              "record_type": "condition",
+              "date": "2021-12-12",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Burn injury (morphologic abnormality). Start: 2021-12-12. Stop: 2021-12-31.",
+              "text": "Burn injury (morphologic abnormality). Start: 2021-12-12. Stop: 2021-12-31."
+            },
+            {
+              "id": "condition-74823a3021db6ab41ad7",
+              "record_type": "condition",
+              "date": "2024-02-20",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Essential hypertension (disorder). Start: 2024-02-20. Stop: not recorded.",
+              "text": "Essential hypertension (disorder). Start: 2024-02-20. Stop: not recorded."
+            },
+            {
+              "id": "condition-4e3daaafa7a784d3509b",
+              "record_type": "condition",
+              "date": "2026-03-03",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2026-03-03. Stop: not recorded.",
+              "text": "Full-time employment (finding). Start: 2026-03-03. Stop: not recorded."
+            },
+            {
+              "id": "condition-8bf60f7416002963e85b",
+              "record_type": "condition",
+              "date": "2025-02-25",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2025-02-25. Stop: 2025-03-11.",
+              "text": "Gingivitis (disorder). Start: 2025-02-25. Stop: 2025-03-11."
+            },
+            {
+              "id": "condition-443aa1a909bdc26f5c36",
+              "record_type": "condition",
+              "date": "2024-02-20",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2024-02-20. Stop: 2025-04-08.",
+              "text": "Medication review due (situation). Start: 2024-02-20. Stop: 2025-04-08."
+            },
+            {
+              "id": "condition-41ddec6eafa54c4df5c9",
+              "record_type": "condition",
+              "date": "2026-03-03",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2026-03-03. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2026-03-03. Stop: not recorded."
+            },
+            {
+              "id": "condition-ecb8c8cbf97c6df95486",
+              "record_type": "condition",
+              "date": "2025-04-08",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Metabolic syndrome X (disorder). Start: 2025-04-08. Stop: not recorded.",
+              "text": "Metabolic syndrome X (disorder). Start: 2025-04-08. Stop: not recorded."
+            },
+            {
+              "id": "condition-b01a3e0dbd8b1957aabd",
+              "record_type": "condition",
+              "date": "2025-02-11",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Normal pregnancy (finding). Start: 2025-02-11. Stop: 2025-09-23.",
+              "text": "Normal pregnancy (finding). Start: 2025-02-11. Stop: 2025-09-23."
+            },
+            {
+              "id": "condition-d91100c133ddf227b245",
+              "record_type": "condition",
+              "date": "2025-04-08",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Not in labor force (finding). Start: 2025-04-08. Stop: 2026-03-03.",
+              "text": "Not in labor force (finding). Start: 2025-04-08. Stop: 2026-03-03."
+            },
+            {
+              "id": "condition-08fe1b7dbc4bebffc6a4",
+              "record_type": "condition",
+              "date": "2021-12-12",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Partial thickness burn (disorder). Start: 2021-12-12. Stop: 2021-12-31.",
+              "text": "Partial thickness burn (disorder). Start: 2021-12-12. Stop: 2021-12-31."
+            },
+            {
+              "id": "condition-f3f53e51aa31064c68d0",
+              "record_type": "condition",
+              "date": "2025-04-08",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2025-04-08. Stop: 2026-03-03.",
+              "text": "Stress (finding). Start: 2025-04-08. Stop: 2026-03-03."
+            },
+            {
+              "id": "condition-f3d321972c18c37cc341",
+              "record_type": "condition",
+              "date": "2026-03-03",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Unhealthy alcohol drinking behavior (finding). Start: 2026-03-03. Stop: not recorded.",
+              "text": "Unhealthy alcohol drinking behavior (finding). Start: 2026-03-03. Stop: not recorded."
+            },
+            {
+              "id": "condition-dfb9ec67a16cebfabaa6",
+              "record_type": "condition",
+              "date": "2025-02-25",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Victim of intimate partner abuse (finding). Start: 2025-02-25. Stop: 2025-04-08.",
+              "text": "Victim of intimate partner abuse (finding). Start: 2025-02-25. Stop: 2025-04-08."
+            },
+            {
+              "id": "condition-c4c588cd8d711833b621",
+              "record_type": "condition",
+              "date": "2025-02-17",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2025-02-17. Stop: 2025-02-27.",
+              "text": "Viral sinusitis (disorder). Start: 2025-02-17. Stop: 2025-02-27."
+            },
+            {
+              "id": "condition-e551d6d3caeb70ef07e6",
+              "record_type": "condition",
+              "date": "2025-04-15",
+              "patient_id": "22dd0d8a-e100-0a3f-6572-e653a4a8e82e",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2025-04-15. Stop: 2025-04-22.",
+              "text": "Viral sinusitis (disorder). Start: 2025-04-15. Stop: 2025-04-22."
+            }
+          ],
+          "cited_ids": [
+            "condition-a5bdfef0b04d2d2440a9",
+            "condition-74823a3021db6ab41ad7",
+            "condition-4e3daaafa7a784d3509b",
+            "condition-8bf60f7416002963e85b",
+            "condition-443aa1a909bdc26f5c36",
+            "condition-41ddec6eafa54c4df5c9",
+            "condition-ecb8c8cbf97c6df95486",
+            "condition-b01a3e0dbd8b1957aabd",
+            "condition-d91100c133ddf227b245",
+            "condition-08fe1b7dbc4bebffc6a4",
+            "condition-f3f53e51aa31064c68d0",
+            "condition-f3d321972c18c37cc341",
+            "condition-dfb9ec67a16cebfabaa6",
+            "condition-c4c588cd8d711833b621",
+            "condition-e551d6d3caeb70ef07e6"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "22dd0d8a-e100-0a3f-6572-e653a4a8e82e"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Burn injury (morphologic abnormality)",
+            "source_ids": [
+              "condition-a5bdfef0b04d2d2440a9"
+            ]
+          },
+          {
+            "text": "Essential hypertension (disorder)",
+            "source_ids": [
+              "condition-74823a3021db6ab41ad7"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-4e3daaafa7a784d3509b"
+            ]
+          },
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-8bf60f7416002963e85b"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-443aa1a909bdc26f5c36",
+              "condition-41ddec6eafa54c4df5c9"
+            ]
+          },
+          {
+            "text": "Metabolic syndrome X (disorder)",
+            "source_ids": [
+              "condition-ecb8c8cbf97c6df95486"
+            ]
+          },
+          {
+            "text": "Normal pregnancy (finding)",
+            "source_ids": [
+              "condition-b01a3e0dbd8b1957aabd"
+            ]
+          },
+          {
+            "text": "Not in labor force (finding)",
+            "source_ids": [
+              "condition-d91100c133ddf227b245"
+            ]
+          },
+          {
+            "text": "Partial thickness burn (disorder)",
+            "source_ids": [
+              "condition-08fe1b7dbc4bebffc6a4"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-f3f53e51aa31064c68d0"
+            ]
+          },
+          {
+            "text": "Unhealthy alcohol drinking behavior (finding)",
+            "source_ids": [
+              "condition-f3d321972c18c37cc341"
+            ]
+          },
+          {
+            "text": "Victim of intimate partner abuse (finding)",
+            "source_ids": [
+              "condition-dfb9ec67a16cebfabaa6"
+            ]
+          },
+          {
+            "text": "Viral sinusitis (disorder)",
+            "source_ids": [
+              "condition-c4c588cd8d711833b621",
+              "condition-e551d6d3caeb70ef07e6"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Burn injury (morphologic abnormality)",
+          "Essential hypertension (disorder)",
+          "Full-time employment (finding)",
+          "Gingivitis (disorder)",
+          "Medication review due (situation)",
+          "Metabolic syndrome X (disorder)",
+          "Normal pregnancy (finding)",
+          "Not in labor force (finding)",
+          "Partial thickness burn (disorder)",
+          "Stress (finding)",
+          "Unhealthy alcohol drinking behavior (finding)",
+          "Victim of intimate partner abuse (finding)",
+          "Viral sinusitis (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.02
+    },
+    {
+      "mode": "patient",
+      "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+      "patient_name": "Jeremy766 Johnson679",
+      "question": "What medications is Jeremy766 Johnson679 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": null,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "No active medications were found in the retained dataset for this patient. Older records may be absent.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "d40cb731-72e0-1f02-562b-2ef401b9db50",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "no_records",
+        "items": [],
+        "result": null
+      },
+      "latency_ms": 1.62
+    },
+    {
+      "mode": "patient",
+      "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+      "patient_name": "Jeremy766 Johnson679",
+      "question": "What conditions has Jeremy766 Johnson679 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Acute viral pharyngitis (disorder)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Not in labor force (finding)",
+        "Otitis media (disorder)",
+        "Received higher education (finding)",
+        "Stress (finding)",
+        "Viral sinusitis (disorder)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Acute viral pharyngitis (disorder)\n\u2022 Limited social contact (finding)\n\u2022 Medication review due (situation)\n\u2022 Not in labor force (finding)\n\u2022 Otitis media (disorder)\n\u2022 Received higher education (finding)\n\u2022 Stress (finding)\n\u2022 Viral sinusitis (disorder)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+          "retrieved": [
+            {
+              "id": "condition-da162302e2c4dc61fa4c",
+              "record_type": "condition",
+              "date": "2025-06-08",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Acute viral pharyngitis (disorder). Start: 2025-06-08. Stop: 2025-06-22.",
+              "text": "Acute viral pharyngitis (disorder). Start: 2025-06-08. Stop: 2025-06-22."
+            },
+            {
+              "id": "condition-09ef810e19a4bbbc33ba",
+              "record_type": "condition",
+              "date": "2024-12-07",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Limited social contact (finding). Start: 2024-12-07. Stop: 2025-12-13.",
+              "text": "Limited social contact (finding). Start: 2024-12-07. Stop: 2025-12-13."
+            },
+            {
+              "id": "condition-604ec72755f51ead4355",
+              "record_type": "condition",
+              "date": "2022-11-26",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-11-26. Stop: 2022-11-26.",
+              "text": "Medication review due (situation). Start: 2022-11-26. Stop: 2022-11-26."
+            },
+            {
+              "id": "condition-96baa9e21fc994ff0d2a",
+              "record_type": "condition",
+              "date": "2023-12-02",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2023-12-02. Stop: 2025-12-13.",
+              "text": "Medication review due (situation). Start: 2023-12-02. Stop: 2025-12-13."
+            },
+            {
+              "id": "condition-af595a8c0c39461e780b",
+              "record_type": "condition",
+              "date": "2024-12-07",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Not in labor force (finding). Start: 2024-12-07. Stop: not recorded.",
+              "text": "Not in labor force (finding). Start: 2024-12-07. Stop: not recorded."
+            },
+            {
+              "id": "condition-e4d127f707ae442acfde",
+              "record_type": "condition",
+              "date": "2021-12-11",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Otitis media (disorder). Start: 2021-12-11. Stop: 2022-11-26.",
+              "text": "Otitis media (disorder). Start: 2021-12-11. Stop: 2022-11-26."
+            },
+            {
+              "id": "condition-e2bb009f36c3500d5db7",
+              "record_type": "condition",
+              "date": "2024-12-07",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Received higher education (finding). Start: 2024-12-07. Stop: not recorded.",
+              "text": "Received higher education (finding). Start: 2024-12-07. Stop: not recorded."
+            },
+            {
+              "id": "condition-157c287e9577abfd8329",
+              "record_type": "condition",
+              "date": "2024-12-07",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2024-12-07. Stop: not recorded.",
+              "text": "Stress (finding). Start: 2024-12-07. Stop: not recorded."
+            },
+            {
+              "id": "condition-8585557870a516397178",
+              "record_type": "condition",
+              "date": "2023-10-23",
+              "patient_id": "d40cb731-72e0-1f02-562b-2ef401b9db50",
+              "score": null,
+              "snippet": "Viral sinusitis (disorder). Start: 2023-10-23. Stop: 2023-11-14.",
+              "text": "Viral sinusitis (disorder). Start: 2023-10-23. Stop: 2023-11-14."
+            }
+          ],
+          "cited_ids": [
+            "condition-da162302e2c4dc61fa4c",
+            "condition-09ef810e19a4bbbc33ba",
+            "condition-604ec72755f51ead4355",
+            "condition-96baa9e21fc994ff0d2a",
+            "condition-af595a8c0c39461e780b",
+            "condition-e4d127f707ae442acfde",
+            "condition-e2bb009f36c3500d5db7",
+            "condition-157c287e9577abfd8329",
+            "condition-8585557870a516397178"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "d40cb731-72e0-1f02-562b-2ef401b9db50"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Acute viral pharyngitis (disorder)",
+            "source_ids": [
+              "condition-da162302e2c4dc61fa4c"
+            ]
+          },
+          {
+            "text": "Limited social contact (finding)",
+            "source_ids": [
+              "condition-09ef810e19a4bbbc33ba"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-604ec72755f51ead4355",
+              "condition-96baa9e21fc994ff0d2a"
+            ]
+          },
+          {
+            "text": "Not in labor force (finding)",
+            "source_ids": [
+              "condition-af595a8c0c39461e780b"
+            ]
+          },
+          {
+            "text": "Otitis media (disorder)",
+            "source_ids": [
+              "condition-e4d127f707ae442acfde"
+            ]
+          },
+          {
+            "text": "Received higher education (finding)",
+            "source_ids": [
+              "condition-e2bb009f36c3500d5db7"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-157c287e9577abfd8329"
+            ]
+          },
+          {
+            "text": "Viral sinusitis (disorder)",
+            "source_ids": [
+              "condition-8585557870a516397178"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Acute viral pharyngitis (disorder)",
+          "Limited social contact (finding)",
+          "Medication review due (situation)",
+          "Not in labor force (finding)",
+          "Otitis media (disorder)",
+          "Received higher education (finding)",
+          "Stress (finding)",
+          "Viral sinusitis (disorder)"
+        ],
+        "result": null
+      },
+      "latency_ms": 1.92
+    },
+    {
+      "mode": "patient",
+      "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+      "patient_name": "Danae973 Brown30",
+      "question": "What medications is Danae973 Brown30 currently on?",
+      "expected_answer_type": "medication_list",
+      "expected": [
+        "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+        "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+        "Hydrocortisone 10 MG/ML Topical Cream",
+        "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector",
+        "albuterol 0.83 MG/ML Inhalation Solution",
+        "cetirizine hydrochloride 10 MG Oral Tablet"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Active medications in the retained dataset (reference date 2026-08-05).\n\u2022 120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]\n\u2022 21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]\n\u2022 Hydrocortisone 10 MG/ML Topical Cream\n\u2022 NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector\n\u2022 albuterol 0.83 MG/ML Inhalation Solution\n\u2022 cetirizine hydrochloride 10 MG Oral Tablet",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient medication list from structured records",
+          "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+          "retrieved": [
+            {
+              "id": "medication-b997be9c2c91a9bc9213",
+              "record_type": "medication",
+              "date": "2026-05-11",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]. Start: 2026-05-11T00:17:26Z. Stop: not recorded.",
+              "text": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]. Start: 2026-05-11T00:17:26Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-ad60dc00ac3161d9f2d0",
+              "record_type": "medication",
+              "date": "2026-06-01",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]. Start: 2026-06-01T00:17:26Z. Stop: not recorded.",
+              "text": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]. Start: 2026-06-01T00:17:26Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-21d85937ad13e5dbedc1",
+              "record_type": "medication",
+              "date": "2025-05-26",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Hydrocortisone 10 MG/ML Topical Cream. Start: 2025-05-26T00:17:26Z. Stop: not recorded.",
+              "text": "Hydrocortisone 10 MG/ML Topical Cream. Start: 2025-05-26T00:17:26Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-7401cce246c257742980",
+              "record_type": "medication",
+              "date": "2025-06-07",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector. Start: 2025-06-07T08:45:27Z. Stop: not recorded.",
+              "text": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector. Start: 2025-06-07T08:45:27Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-bed07eca308da96fa82c",
+              "record_type": "medication",
+              "date": "2026-05-11",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "albuterol 0.83 MG/ML Inhalation Solution. Start: 2026-05-11T00:17:26Z. Stop: not recorded.",
+              "text": "albuterol 0.83 MG/ML Inhalation Solution. Start: 2026-05-11T00:17:26Z. Stop: not recorded."
+            },
+            {
+              "id": "medication-538e5b9462cea6417a27",
+              "record_type": "medication",
+              "date": "2025-06-07",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "cetirizine hydrochloride 10 MG Oral Tablet. Start: 2025-06-07T08:45:27Z. Stop: not recorded.",
+              "text": "cetirizine hydrochloride 10 MG Oral Tablet. Start: 2025-06-07T08:45:27Z. Stop: not recorded."
+            }
+          ],
+          "cited_ids": [
+            "medication-b997be9c2c91a9bc9213",
+            "medication-ad60dc00ac3161d9f2d0",
+            "medication-21d85937ad13e5dbedc1",
+            "medication-7401cce246c257742980",
+            "medication-bed07eca308da96fa82c",
+            "medication-538e5b9462cea6417a27"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM medications WHERE patient_id = ? AND substr(start,1,10) <= ? AND (stop IS NULL OR substr(stop,1,10) > ?) ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "dac69499-5748-c726-7236-d519167eedc2",
+            "2026-08-05",
+            "2026-08-05"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+            "source_ids": [
+              "medication-b997be9c2c91a9bc9213"
+            ]
+          },
+          {
+            "text": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+            "source_ids": [
+              "medication-ad60dc00ac3161d9f2d0"
+            ]
+          },
+          {
+            "text": "Hydrocortisone 10 MG/ML Topical Cream",
+            "source_ids": [
+              "medication-21d85937ad13e5dbedc1"
+            ]
+          },
+          {
+            "text": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector",
+            "source_ids": [
+              "medication-7401cce246c257742980"
+            ]
+          },
+          {
+            "text": "albuterol 0.83 MG/ML Inhalation Solution",
+            "source_ids": [
+              "medication-bed07eca308da96fa82c"
+            ]
+          },
+          {
+            "text": "cetirizine hydrochloride 10 MG Oral Tablet",
+            "source_ids": [
+              "medication-538e5b9462cea6417a27"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+          "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+          "Hydrocortisone 10 MG/ML Topical Cream",
+          "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector",
+          "albuterol 0.83 MG/ML Inhalation Solution",
+          "cetirizine hydrochloride 10 MG Oral Tablet"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.35
+    },
+    {
+      "mode": "patient",
+      "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+      "patient_name": "Danae973 Brown30",
+      "question": "What conditions has Danae973 Brown30 been diagnosed with?",
+      "expected_answer_type": "condition_list",
+      "expected": [
+        "Contact dermatitis (disorder)",
+        "Full-time employment (finding)",
+        "Gingival disease (disorder)",
+        "Gingivitis (disorder)",
+        "Leaking dental filling (finding)",
+        "Limited social contact (finding)",
+        "Medication review due (situation)",
+        "Normal pregnancy (finding)",
+        "Part-time employment (finding)",
+        "Social isolation (finding)",
+        "Stress (finding)",
+        "Unemployed (finding)"
+      ],
+      "answer_correct": true,
+      "router_path_correct": true,
+      "item_recall": 1.0,
+      "item_precision": 1.0,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "Recorded conditions in the retained dataset (reference date 2026-08-05).\n\u2022 Contact dermatitis (disorder)\n\u2022 Full-time employment (finding)\n\u2022 Gingival disease (disorder)\n\u2022 Gingivitis (disorder)\n\u2022 Leaking dental filling (finding)\n\u2022 Limited social contact (finding)\n\u2022 Medication review due (situation)\n\u2022 Normal pregnancy (finding)\n\u2022 Part-time employment (finding)\n\u2022 Social isolation (finding)\n\u2022 Stress (finding)\n\u2022 Unemployed (finding)",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Complete patient condition list from structured records",
+          "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+          "retrieved": [
+            {
+              "id": "condition-9e8f9c78f9b9613a6cdd",
+              "record_type": "condition",
+              "date": "2025-05-11",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Contact dermatitis (disorder). Start: 2025-05-11. Stop: not recorded.",
+              "text": "Contact dermatitis (disorder). Start: 2025-05-11. Stop: not recorded."
+            },
+            {
+              "id": "condition-b68c86b4ccb75ecbd8e3",
+              "record_type": "condition",
+              "date": "2024-04-28",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2024-04-28. Stop: 2025-05-04.",
+              "text": "Full-time employment (finding). Start: 2024-04-28. Stop: 2025-05-04."
+            },
+            {
+              "id": "condition-90b3e423998a11435ff9",
+              "record_type": "condition",
+              "date": "2026-05-10",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Full-time employment (finding). Start: 2026-05-10. Stop: not recorded.",
+              "text": "Full-time employment (finding). Start: 2026-05-10. Stop: not recorded."
+            },
+            {
+              "id": "condition-fa48f37fecb0551af3a5",
+              "record_type": "condition",
+              "date": "2023-05-07",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2023-05-07. Stop: 2023-05-08.",
+              "text": "Gingival disease (disorder). Start: 2023-05-07. Stop: 2023-05-08."
+            },
+            {
+              "id": "condition-a6422900810903f13242",
+              "record_type": "condition",
+              "date": "2025-05-18",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Gingival disease (disorder). Start: 2025-05-18. Stop: 2025-05-19.",
+              "text": "Gingival disease (disorder). Start: 2025-05-18. Stop: 2025-05-19."
+            },
+            {
+              "id": "condition-6b3ff3c632f536f6ef5d",
+              "record_type": "condition",
+              "date": "2022-04-17",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2022-04-17. Stop: 2022-05-01.",
+              "text": "Gingivitis (disorder). Start: 2022-04-17. Stop: 2022-05-01."
+            },
+            {
+              "id": "condition-5f43726521774496a167",
+              "record_type": "condition",
+              "date": "2023-04-23",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2023-04-23. Stop: 2023-05-08.",
+              "text": "Gingivitis (disorder). Start: 2023-04-23. Stop: 2023-05-08."
+            },
+            {
+              "id": "condition-659a0491cdbb943dd589",
+              "record_type": "condition",
+              "date": "2024-04-28",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Gingivitis (disorder). Start: 2024-04-28. Stop: 2024-05-12.",
+              "text": "Gingivitis (disorder). Start: 2024-04-28. Stop: 2024-05-12."
+            },
+            {
+              "id": "condition-9ff38d6cc25dee5646d8",
+              "record_type": "condition",
+              "date": "2024-05-12",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Leaking dental filling (finding). Start: 2024-05-12. Stop: 2024-05-12.",
+              "text": "Leaking dental filling (finding). Start: 2024-05-12. Stop: 2024-05-12."
+            },
+            {
+              "id": "condition-c8e576e962fa77552628",
+              "record_type": "condition",
+              "date": "2024-04-28",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Limited social contact (finding). Start: 2024-04-28. Stop: 2025-05-04.",
+              "text": "Limited social contact (finding). Start: 2024-04-28. Stop: 2025-05-04."
+            },
+            {
+              "id": "condition-b3e866b3d0422e0b4f23",
+              "record_type": "condition",
+              "date": "2022-04-17",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2022-04-17. Stop: 2024-04-28.",
+              "text": "Medication review due (situation). Start: 2022-04-17. Stop: 2024-04-28."
+            },
+            {
+              "id": "condition-c5f59696270d69351fc2",
+              "record_type": "condition",
+              "date": "2025-05-04",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Medication review due (situation). Start: 2025-05-04. Stop: not recorded.",
+              "text": "Medication review due (situation). Start: 2025-05-04. Stop: not recorded."
+            },
+            {
+              "id": "condition-e7917cd8b62d7098a8b5",
+              "record_type": "condition",
+              "date": "2022-01-23",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Normal pregnancy (finding). Start: 2022-01-23. Stop: 2022-02-24.",
+              "text": "Normal pregnancy (finding). Start: 2022-01-23. Stop: 2022-02-24."
+            },
+            {
+              "id": "condition-acdcf3fa733559150697",
+              "record_type": "condition",
+              "date": "2025-08-31",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Normal pregnancy (finding). Start: 2025-08-31. Stop: 2026-04-12.",
+              "text": "Normal pregnancy (finding). Start: 2025-08-31. Stop: 2026-04-12."
+            },
+            {
+              "id": "condition-7c7575c4776bb2dc3b84",
+              "record_type": "condition",
+              "date": "2022-04-17",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2022-04-17. Stop: 2023-04-23.",
+              "text": "Part-time employment (finding). Start: 2022-04-17. Stop: 2023-04-23."
+            },
+            {
+              "id": "condition-843d6cd8c3149a0761b3",
+              "record_type": "condition",
+              "date": "2025-05-04",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Part-time employment (finding). Start: 2025-05-04. Stop: 2026-05-10.",
+              "text": "Part-time employment (finding). Start: 2025-05-04. Stop: 2026-05-10."
+            },
+            {
+              "id": "condition-99d1cb903a3b567c3203",
+              "record_type": "condition",
+              "date": "2022-04-17",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Social isolation (finding). Start: 2022-04-17. Stop: 2023-04-23.",
+              "text": "Social isolation (finding). Start: 2022-04-17. Stop: 2023-04-23."
+            },
+            {
+              "id": "condition-b25ce9dedddd13f1086f",
+              "record_type": "condition",
+              "date": "2026-05-10",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Social isolation (finding). Start: 2026-05-10. Stop: not recorded.",
+              "text": "Social isolation (finding). Start: 2026-05-10. Stop: not recorded."
+            },
+            {
+              "id": "condition-c81b9aae3bddfac50689",
+              "record_type": "condition",
+              "date": "2025-05-04",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Stress (finding). Start: 2025-05-04. Stop: not recorded.",
+              "text": "Stress (finding). Start: 2025-05-04. Stop: not recorded."
+            },
+            {
+              "id": "condition-a0e275f582c94f7dcf89",
+              "record_type": "condition",
+              "date": "2023-04-23",
+              "patient_id": "dac69499-5748-c726-7236-d519167eedc2",
+              "score": null,
+              "snippet": "Unemployed (finding). Start: 2023-04-23. Stop: 2024-04-28.",
+              "text": "Unemployed (finding). Start: 2023-04-23. Stop: 2024-04-28."
+            }
+          ],
+          "cited_ids": [
+            "condition-9e8f9c78f9b9613a6cdd",
+            "condition-b68c86b4ccb75ecbd8e3",
+            "condition-90b3e423998a11435ff9",
+            "condition-fa48f37fecb0551af3a5",
+            "condition-a6422900810903f13242",
+            "condition-6b3ff3c632f536f6ef5d",
+            "condition-5f43726521774496a167",
+            "condition-659a0491cdbb943dd589",
+            "condition-9ff38d6cc25dee5646d8",
+            "condition-c8e576e962fa77552628",
+            "condition-b3e866b3d0422e0b4f23",
+            "condition-c5f59696270d69351fc2",
+            "condition-e7917cd8b62d7098a8b5",
+            "condition-acdcf3fa733559150697",
+            "condition-7c7575c4776bb2dc3b84",
+            "condition-843d6cd8c3149a0761b3",
+            "condition-99d1cb903a3b567c3203",
+            "condition-b25ce9dedddd13f1086f",
+            "condition-c81b9aae3bddfac50689",
+            "condition-a0e275f582c94f7dcf89"
+          ],
+          "sql": "SELECT patient_id, encounter_id, start, stop, description FROM conditions WHERE patient_id = ? ORDER BY description, start, encounter_id",
+          "sql_params": [
+            "dac69499-5748-c726-7236-d519167eedc2"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "structured_records",
+          "warnings": []
+        },
+        "claims": [
+          {
+            "text": "Contact dermatitis (disorder)",
+            "source_ids": [
+              "condition-9e8f9c78f9b9613a6cdd"
+            ]
+          },
+          {
+            "text": "Full-time employment (finding)",
+            "source_ids": [
+              "condition-b68c86b4ccb75ecbd8e3",
+              "condition-90b3e423998a11435ff9"
+            ]
+          },
+          {
+            "text": "Gingival disease (disorder)",
+            "source_ids": [
+              "condition-fa48f37fecb0551af3a5",
+              "condition-a6422900810903f13242"
+            ]
+          },
+          {
+            "text": "Gingivitis (disorder)",
+            "source_ids": [
+              "condition-6b3ff3c632f536f6ef5d",
+              "condition-5f43726521774496a167",
+              "condition-659a0491cdbb943dd589"
+            ]
+          },
+          {
+            "text": "Leaking dental filling (finding)",
+            "source_ids": [
+              "condition-9ff38d6cc25dee5646d8"
+            ]
+          },
+          {
+            "text": "Limited social contact (finding)",
+            "source_ids": [
+              "condition-c8e576e962fa77552628"
+            ]
+          },
+          {
+            "text": "Medication review due (situation)",
+            "source_ids": [
+              "condition-b3e866b3d0422e0b4f23",
+              "condition-c5f59696270d69351fc2"
+            ]
+          },
+          {
+            "text": "Normal pregnancy (finding)",
+            "source_ids": [
+              "condition-e7917cd8b62d7098a8b5",
+              "condition-acdcf3fa733559150697"
+            ]
+          },
+          {
+            "text": "Part-time employment (finding)",
+            "source_ids": [
+              "condition-7c7575c4776bb2dc3b84",
+              "condition-843d6cd8c3149a0761b3"
+            ]
+          },
+          {
+            "text": "Social isolation (finding)",
+            "source_ids": [
+              "condition-99d1cb903a3b567c3203",
+              "condition-b25ce9dedddd13f1086f"
+            ]
+          },
+          {
+            "text": "Stress (finding)",
+            "source_ids": [
+              "condition-c81b9aae3bddfac50689"
+            ]
+          },
+          {
+            "text": "Unemployed (finding)",
+            "source_ids": [
+              "condition-a0e275f582c94f7dcf89"
+            ]
+          }
+        ],
+        "answer_status": "answered",
+        "items": [
+          "Contact dermatitis (disorder)",
+          "Full-time employment (finding)",
+          "Gingival disease (disorder)",
+          "Gingivitis (disorder)",
+          "Leaking dental filling (finding)",
+          "Limited social contact (finding)",
+          "Medication review due (situation)",
+          "Normal pregnancy (finding)",
+          "Part-time employment (finding)",
+          "Social isolation (finding)",
+          "Stress (finding)",
+          "Unemployed (finding)"
+        ],
+        "result": null
+      },
+      "latency_ms": 2.26
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Gingival disease?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 25,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "25 of 100 living patients have a recorded diagnosis of Gingival disease (disorder). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Gingival disease (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 25,
+          "total": 100
+        }
+      },
+      "latency_ms": 4.2
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Gingival disease?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 25,
+        "total": 100,
+        "percentage": 25.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "25 of 100 living patients have a recorded diagnosis of Gingival disease (disorder) (25.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Gingival disease (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 25,
+          "total": 100,
+          "percentage": 25.0
+        }
+      },
+      "latency_ms": 3.24
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Stress?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 64,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "64 of 100 living patients have a recorded diagnosis of Stress (finding). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Stress (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 64,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.76
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Stress?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 64,
+        "total": 100,
+        "percentage": 64.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "64 of 100 living patients have a recorded diagnosis of Stress (finding) (64.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Stress (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 64,
+          "total": 100,
+          "percentage": 64.0
+        }
+      },
+      "latency_ms": 2.75
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Medication review due?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 87,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "87 of 100 living patients have a recorded diagnosis of Medication review due (situation). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Medication review due (situation)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 87,
+          "total": 100
+        }
+      },
+      "latency_ms": 3.14
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Medication review due?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 87,
+        "total": 100,
+        "percentage": 87.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "87 of 100 living patients have a recorded diagnosis of Medication review due (situation) (87.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Medication review due (situation)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 87,
+          "total": 100,
+          "percentage": 87.0
+        }
+      },
+      "latency_ms": 2.64
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Primary dental caries?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 23,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "23 of 100 living patients have a recorded diagnosis of Primary dental caries (disorder). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Primary dental caries (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 23,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.06
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Primary dental caries?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 23,
+        "total": 100,
+        "percentage": 23.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "23 of 100 living patients have a recorded diagnosis of Primary dental caries (disorder) (23.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Primary dental caries (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 23,
+          "total": 100,
+          "percentage": 23.0
+        }
+      },
+      "latency_ms": 2.45
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Part-time employment?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 46,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "46 of 100 living patients have a recorded diagnosis of Part-time employment (finding). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Part-time employment (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 46,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.75
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Part-time employment?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 46,
+        "total": 100,
+        "percentage": 46.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "46 of 100 living patients have a recorded diagnosis of Part-time employment (finding) (46.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Part-time employment (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 46,
+          "total": 100,
+          "percentage": 46.0
+        }
+      },
+      "latency_ms": 2.25
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Gingivitis?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 54,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "54 of 100 living patients have a recorded diagnosis of Gingivitis (disorder). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Gingivitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 54,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.61
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Gingivitis?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 54,
+        "total": 100,
+        "percentage": 54.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "54 of 100 living patients have a recorded diagnosis of Gingivitis (disorder) (54.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Gingivitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 54,
+          "total": 100,
+          "percentage": 54.0
+        }
+      },
+      "latency_ms": 2.47
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Acute viral pharyngitis?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 27,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "27 of 100 living patients have a recorded diagnosis of Acute viral pharyngitis (disorder). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Acute viral pharyngitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 27,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.26
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Acute viral pharyngitis?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 27,
+        "total": 100,
+        "percentage": 27.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "27 of 100 living patients have a recorded diagnosis of Acute viral pharyngitis (disorder) (27.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Acute viral pharyngitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 27,
+          "total": 100,
+          "percentage": 27.0
+        }
+      },
+      "latency_ms": 2.39
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Full-time employment?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 60,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "60 of 100 living patients have a recorded diagnosis of Full-time employment (finding). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Full-time employment (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 60,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.53
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Full-time employment?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 60,
+        "total": 100,
+        "percentage": 60.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "60 of 100 living patients have a recorded diagnosis of Full-time employment (finding) (60.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Full-time employment (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 60,
+          "total": 100,
+          "percentage": 60.0
+        }
+      },
+      "latency_ms": 2.31
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Viral sinusitis?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 39,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "39 of 100 living patients have a recorded diagnosis of Viral sinusitis (disorder). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Viral sinusitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 39,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.6
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Viral sinusitis?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 39,
+        "total": 100,
+        "percentage": 39.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "39 of 100 living patients have a recorded diagnosis of Viral sinusitis (disorder) (39.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Viral sinusitis (disorder)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 39,
+          "total": 100,
+          "percentage": 39.0
+        }
+      },
+      "latency_ms": 2.14
+    },
+    {
+      "mode": "population",
+      "question": "How many patients have Unemployed?",
+      "expected_answer_type": "count",
+      "expected": {
+        "n": 20,
+        "total": 100
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "20 of 100 living patients have a recorded diagnosis of Unemployed (finding). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Unemployed (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 20,
+          "total": 100
+        }
+      },
+      "latency_ms": 2.25
+    },
+    {
+      "mode": "population",
+      "question": "What percentage of patients have Unemployed?",
+      "expected_answer_type": "percentage",
+      "expected": {
+        "n": 20,
+        "total": 100,
+        "percentage": 20.0
+      },
+      "answer_correct": true,
+      "router_path_correct": true,
+      "citation_id_integrity": true,
+      "patient_scope_correct": true,
+      "citation_support": null,
+      "response": {
+        "answer": "20 of 100 living patients have a recorded diagnosis of Unemployed (finding) (20.0%). Reference date: 2026-08-05. Counts cover the retained dataset only.",
+        "trace": {
+          "router_path": "structured",
+          "router_reason": "Exact condition cohort among living patients in the retained dataset",
+          "patient_id": null,
+          "retrieved": [],
+          "cited_ids": [],
+          "sql": "SELECT COUNT(DISTINCT r.patient_id) AS n FROM conditions r JOIN patients p ON p.id = r.patient_id WHERE p.deathdate IS NULL AND r.description = ?",
+          "sql_params": [
+            "Unemployed (finding)"
+          ],
+          "as_of": "2026-08-05",
+          "scope": "Complete within the retained dataset only; older records may be absent.",
+          "citation_status": "not_applicable",
+          "warnings": []
+        },
+        "claims": [],
+        "answer_status": "answered",
+        "items": null,
+        "result": {
+          "n": 20,
+          "total": 100,
+          "percentage": 20.0
+        }
+      },
+      "latency_ms": 2.28
+    }
+  ]
+}

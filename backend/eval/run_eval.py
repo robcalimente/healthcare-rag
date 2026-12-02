@@ -1,83 +1,91 @@
-"""
-Runs the eval set against a live backend (default http://localhost:8000) and writes
-results for review. Retrieval quality is scored automatically (does the router path
-match expectation, for population mode); answer correctness is left for manual
-grading in results.json (grade: null -> fill in 1/0 by hand after reading transcript).
+"""Score exact structured outputs; narrative support remains a separate human review.
 
-Usage: backend/.venv/bin/python backend/eval/run_eval.py [--base-url http://localhost:8000]
+Run with --local for the real FastAPI routes against the local database without
+network/model calls for structured questions. Pass --eval-set eval/eval_set.json
+for the original 40-question regression. Output never overwrites historical results.
 """
 import argparse
+import hashlib
 import json
 import time
+from datetime import datetime, timezone
 from pathlib import Path
-
 import requests
 
-EVAL_SET_PATH = Path(__file__).resolve().parent / "eval_set.json"
-RESULTS_PATH = Path(__file__).resolve().parent / "results.json"
-
-# Groq free tier caps llama-3.1-8b-instant at 6000 tokens/minute -- running the eval
-# set back-to-back can burn through that. Space requests out and retry on 429 rather
-# than fail the whole run (this is a test-harness pacing issue, not a production
-# concern: real demo traffic won't fire 40 requests/minute).
-REQUEST_DELAY_SECONDS = 3
+HERE = Path(__file__).resolve().parent
 
 
-def post_with_retry(url, payload, max_retries=5):
-    for attempt in range(max_retries):
-        resp = requests.post(url, json=payload, timeout=60)
-        if resp.status_code == 429:
-            wait = 5 * (attempt + 1)
-            print(f"  rate limited, waiting {wait}s...")
-            time.sleep(wait)
-            continue
-        resp.raise_for_status()
-        return resp
-    resp.raise_for_status()
-    return resp
+def score(q, data):
+    kind, expected = q['expected_answer_type'], q['expected']
+    metrics = {}
+    if kind.endswith('_list'):
+        # Score what is rendered as claims, and require the API's item list to agree.
+        actual = {c['text'] for c in data.get('claims', [])}
+        gold = set(expected)
+        correct = actual == gold and set(data.get('items') or []) == gold
+        if not gold:
+            correct = correct and data.get('answer_status') == 'no_records'
+        metrics['item_recall'] = len(actual & gold)/len(gold) if gold else None
+        metrics['item_precision'] = len(actual & gold)/len(actual) if actual else (1.0 if not gold else 0.0)
+    elif kind in ('count','percentage'):
+        correct = data.get('result') == expected
+        # Numeric answers are rendered deterministically from this result.
+    elif kind == 'abstention':
+        correct = data.get('answer_status') == expected
+    else:
+        correct = None
+    trace = data['trace']
+    sources = {r['id']:r for r in trace['retrieved']}
+    ids = [i for c in data.get('claims',[]) for i in c['source_ids']]
+    id_integrity = all(i in sources for i in ids) and set(ids) == set(trace['cited_ids'])
+    scoped = q['mode'] != 'patient' or all(r['patient_id'] == q['patient_id'] for r in sources.values())
+    metrics['citation_id_integrity'] = id_integrity
+    metrics['patient_scope_correct'] = scoped
+    metrics['citation_support'] = None  # Never equate ID validation with entailment.
+    expected_path = q.get('expected_path','structured')
+    return {'answer_correct': correct, 'router_path_correct':trace['router_path']==expected_path, **metrics}
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-url", default="http://localhost:8000")
+    parser.add_argument('--base-url',default='http://localhost:8000')
+    parser.add_argument('--local',action='store_true')
+    parser.add_argument('--eval-set',type=Path,default=HERE/'eval_set_v2.json')
+    parser.add_argument('--output',type=Path,default=HERE/'results_v2.json')
+    parser.add_argument('--delay',type=float,default=0)
     args = parser.parse_args()
-
-    questions = json.loads(EVAL_SET_PATH.read_text())
+    raw = args.eval_set.read_bytes()
+    dataset = json.loads(raw)
+    questions = dataset if isinstance(dataset,list) else dataset['questions']
+    if args.local:
+        from fastapi.testclient import TestClient
+        from app.main import app
+        client = TestClient(app)
+        base = ''
+    else:
+        client, base = requests.Session(), args.base_url.rstrip('/')
     results = []
+    for q in questions:
+        payload = {k:q[k] for k in ['mode','question','patient_id'] if k in q}
+        start = time.perf_counter()
+        try:
+            response = client.post(base+'/api/chat',json=payload,timeout=90)
+            response.raise_for_status()
+            data = response.json()
+            row = {**q, **score(q,data), 'response':data}
+        except Exception as exc:
+            row = {**q,'answer_correct':False,'router_path_correct':False,'error':str(exc)}
+        row['latency_ms'] = round((time.perf_counter()-start)*1000,2)
+        results.append(row)
+        if args.delay:
+            time.sleep(args.delay)
+    report = {'run_at':datetime.now(timezone.utc).isoformat(),'transport':'local_testclient' if args.local else args.base_url,
+              'eval_set':args.eval_set.name,'eval_sha256':hashlib.sha256(raw).hexdigest(),
+              'dataset_sha256':dataset.get('dataset_sha256') if isinstance(dataset,dict) else None,
+              'results':results}
+    args.output.write_text(json.dumps(report,indent=2)+'\n')
+    correct = sum(r['answer_correct'] is True for r in results)
+    print(f"{correct}/{len(results)} correct; wrote {args.output}")
 
-    for i, q in enumerate(questions):
-        payload = {"mode": q["mode"], "question": q["question"]}
-        if q["mode"] == "patient":
-            payload["patient_id"] = q["patient_id"]
-
-        resp = post_with_retry(f"{args.base_url}/api/chat", payload)
-        data = resp.json()
-
-        router_ok = None
-        if q["mode"] == "population":
-            expected_path = "structured" if q["expected_answer_type"] in ("count", "percentage") else "vector"
-            router_ok = data["trace"]["router_path"] == expected_path
-
-        results.append({
-            "question": q["question"],
-            "mode": q["mode"],
-            "expected": q["expected"],
-            "expected_answer_type": q["expected_answer_type"],
-            "model_answer": data["answer"],
-            "router_path": data["trace"]["router_path"],
-            "router_reason": data["trace"]["router_reason"],
-            "router_path_correct": router_ok,
-            "retrieved_record_types": [r["record_type"] for r in data["trace"]["retrieved"]],
-            "answer_correct": None,  # fill in manually: true/false, after reading model_answer vs expected
-        })
-        print(f"[{i+1}/{len(questions)}] {q['question'][:60]}... -> router={data['trace']['router_path']}")
-
-        RESULTS_PATH.write_text(json.dumps(results, indent=2))
-        if i < len(questions) - 1:
-            time.sleep(REQUEST_DELAY_SECONDS)
-    print(f"\nwrote {len(results)} results to {RESULTS_PATH}")
-    print("next: manually grade 'answer_correct' for each result, then run score_eval.py")
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

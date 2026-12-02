@@ -1,135 +1,71 @@
-"""
-Deterministic, rule-based router for population-mode questions.
-
-Vector similarity search is good at "what patterns exist" but bad at exact counts --
-it retrieves *relevant* records, not *all* matching records. So any question that's
-really asking for a count/percentage gets routed to a real SQL aggregate query over
-the structured Synthea tables instead. Everything else goes to vector RAG.
-
-Deliberately not an LLM call: this routing decision is shown to the user in the
-retrieval trace panel, and a rule is easier to audit/explain than "the model decided."
-"""
+"""Bounded, auditable routing. Unsupported aggregates never use sampled retrieval."""
 import re
-
 from app import db
 
-COUNT_PATTERNS = [
-    r"\bhow many\b",
-    r"\bwhat percentage\b",
-    r"\bwhat percent\b",
-    r"\bcount of\b",
-    r"\bnumber of patients\b",
-]
-
-MEDICATION_HINTS = ["medication", "med ", "meds", "drug", "taking", "prescribed", "on "]
-CONDITION_HINTS = ["condition", "diagnos", "disease", "disorder", "have "]
-
+COUNT_RE = re.compile(r"\b(how many|what percentage|what percent|count of|number of patients|proportion|prevalence)\b", re.I)
 STRIP_PARENS = re.compile(r"\s*\([^)]*\)\s*$")
-EXTRACT_AFTER = re.compile(
-    r"(?:have|with|diagnosed with|on|taking|prescribed)\s+(.+?)(?:\?|$)", re.IGNORECASE
-)
+SCOPE = "Complete within the retained dataset only; older records may be absent."
 
 
-def is_count_question(question: str) -> bool:
-    q = question.lower()
-    return any(re.search(p, q) for p in COUNT_PATTERNS)
+def is_count_question(question):
+    return bool(COUNT_RE.search(question))
 
 
-def _candidate_phrase(question: str) -> str:
-    m = EXTRACT_AFTER.search(question)
-    phrase = m.group(1) if m else question
-    return phrase.strip().rstrip("?.").lower()
+def route_patient_question(question):
+    q = question.lower().strip().rstrip('?.!')
+    # Do not silently discard additional constraints or a second requested domain.
+    constrained = bool(re.search(r'\b(and|or|except|excluding|before|after|since|during|between|in \d{4}|last|previous|stopped|discontinued|resolved)\b', q))
+    patterns = [
+        ('medication', True, r'what (?:medications|meds|drugs) (?:is|are) .+ (?:currently on|taking|prescribed|on)(?: currently)?'),
+        ('medication', True, r'(?:list|show)(?: me)?(?: all)? (?:current|active) (?:medications|meds|drugs)(?: for .+)?'),
+        ('medication', True, r'what are .+ (?:current|active) medications'),
+        ('condition', False, r'what conditions (?:has|have) .+ been diagnosed with'),
+        ('condition', False, r'(?:list|show)(?: me)?(?: all)? (?:diagnoses|conditions|recorded diagnoses)(?: for .+)?'),
+        ('condition', True, r'(?:list|show)(?: me)?(?: all)? (?:active|current) conditions(?: for .+)?'),
+    ]
+    if not constrained:
+        for entity, active, pattern in patterns:
+            if re.fullmatch(pattern, q):
+                return {'path': 'structured', 'entity': entity, 'active_only': active,
+                        'reason': f'Complete patient {entity} list from structured records'}
+    if is_count_question(q) or re.search(r'\b(list|all|every|medications|meds|diagnosed with)\b', q):
+        return {'path': 'abstain', 'reason': 'This list or count needs a supported scope.',
+                'answer': 'I cannot guarantee a complete answer for that request. Try “List current medications” or “List all diagnoses” for the selected patient.'}
+    return {'path': 'vector', 'reason': 'Patient-scoped narrative retrieval; results are not an exhaustive chart.'}
 
 
-def _best_match(candidate: str, names: list[str]) -> str | None:
-    """
-    Tiered matching, most confident first:
-      1. exact match
-      2. stripped name starts with "candidate " (word-boundary prefix) -- e.g.
-         candidate "diabetes" matches "diabetes mellitus type 2", not
-         "prediabetes" (doesn't start with "diabetes") and not a complication
-         name like "...due to type II diabetes mellitus" (contains it mid-string).
-      3. candidate starts with "stripped " (user gave a longer phrase than the
-         condition name)
-      4. last resort: substring anywhere, shortest wins
-    Within a tier, shortest stripped name wins (prefer the more generic/direct
-    condition over an overly specific complication that happens to match too).
-    """
-    if not candidate:
-        return None
-
-    tiers: list[list[tuple[int, str]]] = [[], [], [], []]
-    for name in names:
-        stripped = STRIP_PARENS.sub("", name).strip().lower()
-        if not stripped:
-            continue
-        if candidate == stripped:
-            return name
-        if stripped.startswith(candidate + " "):
-            tiers[1].append((len(stripped), name))
-        elif candidate.startswith(stripped + " "):
-            tiers[2].append((len(stripped), name))
-        elif candidate in stripped or stripped in candidate:
-            tiers[3].append((len(stripped), name))
-
-    for tier in tiers[1:]:
-        if tier:
-            tier.sort(key=lambda x: x[0])
-            return tier[0][1]
-    return None
+def _matches(candidate, names):
+    candidate = candidate.casefold()
+    exact = [n for n in names if n.casefold() == candidate or STRIP_PARENS.sub('', n).casefold() == candidate]
+    if exact:
+        return exact
+    return [n for n in names if STRIP_PARENS.sub('', n).casefold().startswith(candidate + ' ')]
 
 
-def route_population_question(question: str) -> dict:
-    """Returns a trace dict describing which path was chosen and why."""
+def route_population_question(question):
     if not is_count_question(question):
-        return {"path": "vector", "reason": "no counting/aggregate pattern matched"}
-
-    q_lower = question.lower()
-    candidate = _candidate_phrase(question)
-
-    domain = "either"
-    if any(h in q_lower for h in MEDICATION_HINTS):
-        domain = "medication"
-    elif any(h in q_lower for h in CONDITION_HINTS):
-        domain = "condition"
-
-    condition_match = _best_match(candidate, db.distinct_condition_names()) if domain in ("condition", "either") else None
-    medication_match = _best_match(candidate, db.distinct_medication_names()) if domain in ("medication", "either") else None
-
-    if not condition_match and not medication_match and domain != "either":
-        # domain heuristic (e.g. the word "medication" appearing inside a condition
-        # name like "Medication review due") pointed at the wrong table -- retry
-        # unrestricted before giving up on a structured answer
-        condition_match = _best_match(candidate, db.distinct_condition_names())
-        medication_match = _best_match(candidate, db.distinct_medication_names())
-
-    if not condition_match and not medication_match:
-        return {
-            "path": "vector",
-            "reason": f"counting pattern matched, but no known condition/medication matched phrase '{candidate}' -- falling back to vector RAG",
-        }
-
-    is_percentage = "percentage" in q_lower or "percent" in q_lower
+        return {'path': 'vector', 'reason': 'Narrative retrieval is a sample, not population prevalence.'}
+    q = question.strip().rstrip('?.!')
+    match = re.fullmatch(
+        r'(?:how many patients|what percent(?:age)? of patients|count of patients|number of patients) '
+        r'(?:are )?(have|with|diagnosed with|taking|on|prescribed) (.+)', q, re.I)
+    failure = {'path': 'abstain', 'reason': 'Unsupported or ambiguous cohort definition; no vector fallback.',
+               'answer': 'I could not resolve that to one supported cohort. Specify one exact condition or medication name. Compound filters and historical counts are not supported yet.'}
+    if not match:
+        return failure
+    verb, candidate = match.groups()
+    entity = 'medication' if verb.lower() in ('taking', 'on', 'prescribed') else 'condition'
+    names = db.distinct_medication_names() if entity == 'medication' else db.distinct_condition_names()
+    matches = _matches(candidate, names)
+    if len(matches) != 1:
+        if matches:
+            failure['answer'] += ' Matching names: ' + '; '.join(matches[:5]) + '.'
+        return failure
+    name = matches[0]
+    n, sql, params = db.population_count(entity, name)
     total = db.total_patient_count()
-
-    if condition_match:
-        n = db.count_patients_with_condition(condition_match)
-        sql = f"SELECT COUNT(DISTINCT patient_id) FROM conditions WHERE description = '{condition_match}'"
-        entity_type, entity = "condition", condition_match
-    else:
-        n = db.count_patients_on_medication(medication_match)
-        sql = f"SELECT COUNT(DISTINCT patient_id) FROM medications WHERE description = '{medication_match}' AND stop IS NULL"
-        entity_type, entity = "medication", medication_match
-
-    result = {"n": n, "total": total}
-    if is_percentage:
-        result["percentage"] = round(100 * n / total, 1) if total else 0.0
-
-    return {
-        "path": "structured",
-        "reason": f"matched counting pattern, routed to structured query on {entity_type} '{entity}'",
-        "sql": sql,
-        "entity_type": entity_type,
-        "entity": entity,
-        "result": result,
-    }
+    result = {'n': n, 'total': total}
+    if re.search(r'\bpercent(?:age)?\b', q, re.I):
+        result['percentage'] = round(100 * n / total, 1) if total else None
+    return {'path': 'structured', 'reason': f'Exact {entity} cohort among living patients in the retained dataset',
+            'entity_type': entity, 'entity': name, 'sql': sql, 'sql_params': params, 'result': result}

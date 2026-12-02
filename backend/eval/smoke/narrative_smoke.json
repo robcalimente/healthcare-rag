@@ -1,0 +1,13 @@
+{
+  "run_date": "2026-10-14",
+  "model": "openai/gpt-oss-20b",
+  "scope": "Two live integration checks with handcrafted synthetic records; not a narrative accuracy benchmark.",
+  "records": [
+    {"id": "note-smoke-1", "date": "2026-08-05", "text": "Synthetic visit on 2026-08-05. Patient reported a cough for three days. A follow-up visit was recorded for 2026-08-12."},
+    {"id": "note-smoke-2", "date": "2026-07-01", "text": "Synthetic visit on 2026-07-01. Patient reported no cough."}
+  ],
+  "cases": [
+    {"question": "What changed between the July and August visits?", "claims": [{"text": "The patient reported a cough during the August visit, whereas they reported no cough during the July visit.", "source_ids": ["note-smoke-1", "note-smoke-2"]}], "warnings": []},
+    {"question": "What is the patient’s blood glucose?", "claims": [], "warnings": []}
+  ]
+}

@@ -17,6 +17,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
+    let interval;
     async function wake() {
       const healthy = await checkHealth(4000);
       if (cancelled) return;
@@ -24,7 +25,7 @@ export default function App() {
         setWakingUp(false);
         return;
       }
-      const interval = setInterval(async () => {
+      interval = setInterval(async () => {
         const ok = await checkHealth(4000);
         if (cancelled) return;
         if (ok) {
@@ -36,6 +37,7 @@ export default function App() {
     wake();
     return () => {
       cancelled = true;
+      clearInterval(interval);
     };
   }, []);
 
@@ -68,10 +70,10 @@ export default function App() {
 
       <Disclaimer />
 
-      {wakingUp ? (
-        <WakingUp />
-      ) : tab === "methodology" ? (
+      {tab === "methodology" ? (
         <Methodology />
+      ) : wakingUp ? (
+        <WakingUp />
       ) : (
         <main className="chat-layout">
           <aside className="chat-sidebar">
