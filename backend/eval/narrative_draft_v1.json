@@ -1,0 +1,539 @@
+{
+  "scope": "Draft synthetic chart narrative benchmark. Questions and gold excerpts were authored from indexed records before examining model answers. Independent review and baseline scoring are pending.",
+  "dataset_sha256": "55a0855be113744e7dcf4c58b03ff47c3d6ead2fe01b8cb0c72553be8172c4a7",
+  "chunk_index_sha256": "5ace41ab6a83030c8c7aab776a57feceef6fc5c946271e64e9524db8792220a2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "57b35df8-7594-b038-6d5b-56c3abb09ca8",
+      "question": "How did serum or plasma glucose change from July 6 to August 3, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "It fell from 96.4 to 78.1 mg/dL.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-57b35df8-7594-b038-6d5b-56c3abb09ca8-57b35df8-7594-b038-61eb-ffb62d52ddd3",
+          "date": "2026-07-06",
+          "supporting_excerpt": "Serum or Plasma: 96.4 mg/dL"
+        },
+        {
+          "source_id": "obs-57b35df8-7594-b038-6d5b-56c3abb09ca8-57b35df8-7594-b038-f0dd-638848619ba3",
+          "date": "2026-08-03",
+          "supporting_excerpt": "Serum or Plasma: 78.1 mg/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N02",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "57b35df8-7594-b038-6d5b-56c3abb09ca8",
+      "question": "Was the creatinine on August 3, 2026 higher or lower than on July 6?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Lower, at 1.9 mg/dL versus 2.0 mg/dL on July 6.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-57b35df8-7594-b038-6d5b-56c3abb09ca8-57b35df8-7594-b038-61eb-ffb62d52ddd3",
+          "date": "2026-07-06",
+          "supporting_excerpt": "Creatinine [Mass/volume] in Serum or Plasma: 2.0 mg/dL"
+        },
+        {
+          "source_id": "obs-57b35df8-7594-b038-6d5b-56c3abb09ca8-57b35df8-7594-b038-f0dd-638848619ba3",
+          "date": "2026-08-03",
+          "supporting_excerpt": "Creatinine [Mass/volume] in Serum or Plasma: 1.9 mg/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N03",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba",
+      "question": "Compare the potassium readings from July 18 and July 25, 2026.",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "4.1 mmol/L on July 18 and 4.7 mmol/L on July 25.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba-96d62dd7-19b3-f2c0-254e-e893269fbd1b",
+          "date": "2026-07-18",
+          "supporting_excerpt": "Potassium [Moles/volume] in Blood: 4.1 mmol/L"
+        },
+        {
+          "source_id": "obs-96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba-96d62dd7-19b3-f2c0-db71-4568ae34ebe9",
+          "date": "2026-07-25",
+          "supporting_excerpt": "Potassium [Moles/volume] in Serum or Plasma: 4.7 mmol/L"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N04",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba",
+      "question": "Did the July 18 and July 25, 2026 glucose entries report the same specimen label?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "July 18 was labeled blood (85.5 mg/dL). July 25 was labeled serum or plasma (86.4 mg/dL).",
+      "gold_evidence": [
+        {
+          "source_id": "obs-96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba-96d62dd7-19b3-f2c0-254e-e893269fbd1b",
+          "date": "2026-07-18",
+          "supporting_excerpt": "Glucose [Mass/volume] in Blood: 85.5 mg/dL"
+        },
+        {
+          "source_id": "obs-96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba-96d62dd7-19b3-f2c0-db71-4568ae34ebe9",
+          "date": "2026-07-25",
+          "supporting_excerpt": "Glucose [Mass/volume] in Serum or Plasma: 86.4 mg/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N05",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "a615f3ce-2f51-67a3-c8ff-9952c0a43db0",
+      "question": "Which of the May 4 and May 7, 2026 visits had the greater recorded pre-to-post dialysis weight difference?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "May 7, at 2.5 kg, compared with 1.5 kg on May 4.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-a615f3ce-2f51-67a3-c8ff-9952c0a43db0-a615f3ce-2f51-67a3-3fd0-7666edcd7c74",
+          "date": "2026-05-04",
+          "supporting_excerpt": "post dialysis: 1.5 kg"
+        },
+        {
+          "source_id": "obs-a615f3ce-2f51-67a3-c8ff-9952c0a43db0-a615f3ce-2f51-67a3-edad-d6921cd033a6",
+          "date": "2026-05-07",
+          "supporting_excerpt": "post dialysis: 2.5 kg"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N06",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "a615f3ce-2f51-67a3-c8ff-9952c0a43db0",
+      "question": "Give the documented reason for the July 25, 2026 problem visit and the August 5 checkup.",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "The July 25 reason was stage 4 chronic kidney disease. The August 5 reason was gingivitis.",
+      "gold_evidence": [
+        {
+          "source_id": "enc-a615f3ce-2f51-67a3-45e5-abe07b5a71db",
+          "date": "2026-07-25",
+          "supporting_excerpt": "reason: Chronic kidney disease stage 4"
+        },
+        {
+          "source_id": "enc-a615f3ce-2f51-67a3-024f-c8bb20c77f29",
+          "date": "2026-08-05",
+          "supporting_excerpt": "reason: Gingivitis"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N07",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "question": "How were the July 24 and July 31, 2026 encounters classified?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "July 24 was urgent care. July 31 was an outpatient checkup.",
+      "gold_evidence": [
+        {
+          "source_id": "enc-3510e7c6-237f-d9b5-8d30-6dd6180faa83",
+          "date": "2026-07-24",
+          "supporting_excerpt": "Urgentcare encounter"
+        },
+        {
+          "source_id": "enc-3510e7c6-237f-d9b5-8b3a-14da788e8af0",
+          "date": "2026-07-31",
+          "supporting_excerpt": "Outpatient encounter"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N08",
+      "category": "visit_comparison",
+      "mode": "patient",
+      "patient_id": "6813c078-b807-9472-6be6-daab26cb4874",
+      "question": "What changed about the encounter type from July 28 to August 4, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "July 28 was an ambulatory prenatal visit. August 4 was an emergency obstetric hospital admission.",
+      "gold_evidence": [
+        {
+          "source_id": "enc-6813c078-b807-9472-8c14-ca7d3100ebb6",
+          "date": "2026-07-28",
+          "supporting_excerpt": "Ambulatory encounter"
+        },
+        {
+          "source_id": "enc-6813c078-b807-9472-6240-165063c04e00",
+          "date": "2026-08-04",
+          "supporting_excerpt": "Emergency encounter"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N09",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "61d36363-6bfd-d11f-07f6-bc7a99f3402b",
+      "question": "What hemoglobin concentration is documented on August 4, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "13.2 g/dL.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-61d36363-6bfd-d11f-07f6-bc7a99f3402b-61d36363-6bfd-d11f-44f7-7853824a28ab",
+          "date": "2026-08-04",
+          "supporting_excerpt": "Hemoglobin [Mass/volume] in Blood: 13.2 g/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N10",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "01fcd14c-885b-1f7e-db0c-d554539d41a0",
+      "question": "What was the recorded pulse at the July 28, 2026 exam?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "99 beats per minute.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-01fcd14c-885b-1f7e-db0c-d554539d41a0-01fcd14c-885b-1f7e-68b7-24175a326e5c",
+          "date": "2026-07-28",
+          "supporting_excerpt": "Heart rate: 99.0 /min"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N11",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "question": "Find the A1c result for July 24, 2026.",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "6.1%.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-3510e7c6-237f-d9b5-d0f6-75771d27ee31-3510e7c6-237f-d9b5-8d30-6dd6180faa83",
+          "date": "2026-07-24",
+          "supporting_excerpt": "Hemoglobin A1c/Hemoglobin.total in Blood: 6.1 %"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N12",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "8cee56f8-6782-a715-1bcd-c36fed9a2f6e",
+      "question": "Can you find the July 14, 2026 blood pressure, with the top number first?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "108/79 mmHg.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-8cee56f8-6782-a715-1bcd-c36fed9a2f6e-8cee56f8-6782-a715-560d-c8ed864f4d0d",
+          "date": "2026-07-14",
+          "supporting_excerpt": "Diastolic Blood Pressure: 79.0 mm[Hg]; Systolic Blood Pressure: 108.0 mm[Hg]"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N13",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "239593a9-eac0-6d75-135f-fc9145f564ac",
+      "question": "Which BMI percentile appears in the June 21, 2026 visit record?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "89.6th percentile.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-239593a9-eac0-6d75-135f-fc9145f564ac-239593a9-eac0-6d75-54ba-32532c288938",
+          "date": "2026-06-21",
+          "supporting_excerpt": "[Percentile] Per age and sex: 89.6 %"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N14",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "a0bcb4c2-c27d-b9b6-5db6-03c20f5aff80",
+      "question": "What was the HDL cholesterol result on June 25, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "29.0 mg/dL.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-a0bcb4c2-c27d-b9b6-5db6-03c20f5aff80-a0bcb4c2-c27d-b9b6-f04b-d7b448bc9c79",
+          "date": "2026-06-25",
+          "supporting_excerpt": "Cholesterol in HDL [Mass/volume] in Serum or Plasma: 29.0 mg/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N15",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "3135774e-55ab-80a3-17dd-d339e512c324",
+      "question": "What head circumference did the chart record on June 18, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "42.3 cm.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-3135774e-55ab-80a3-17dd-d339e512c324-3135774e-55ab-80a3-7c04-ecfb55206e14",
+          "date": "2026-06-18",
+          "supporting_excerpt": "Head Occipital-frontal circumference: 42.3 cm"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N16",
+      "category": "single_visit_fact",
+      "mode": "patient",
+      "patient_id": "8f59207c-afb5-fdb2-96a5-645ec4a1835e",
+      "question": "What value did the direct LDL assay show on June 20, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "190.8 mg/dL.",
+      "gold_evidence": [
+        {
+          "source_id": "obs-8f59207c-afb5-fdb2-96a5-645ec4a1835e-8f59207c-afb5-fdb2-cb8c-dabc756572a3",
+          "date": "2026-06-20",
+          "supporting_excerpt": "by Direct assay: 190.8 mg/dL"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N17",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "a615f3ce-2f51-67a3-c8ff-9952c0a43db0",
+      "question": "What dental procedure does the August 5, 2026 note say was conducted?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Dental consultation and report.",
+      "gold_evidence": [
+        {
+          "source_id": "note-a615f3ce-2f51-67a3-c8ff-9952c0a43db0-0",
+          "date": "2026-08-05",
+          "supporting_excerpt": "dental consultation and report (procedure)"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N18",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "8e00d786-d273-7128-afd8-31862632ce6e",
+      "question": "Does the August 4, 2026 note document checking the fetal heartbeat by listening?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Yes. It documents auscultation of the fetal heart.",
+      "gold_evidence": [
+        {
+          "source_id": "note-8e00d786-d273-7128-afd8-31862632ce6e-0",
+          "date": "2026-08-04",
+          "supporting_excerpt": "auscultation of the fetal heart (procedure)"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N19",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "037cdb0c-9803-6300-933c-a5032839c1fb",
+      "question": "What did the August 3, 2026 note say about measuring fundal height?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Evaluation of uterine fundal height was performed.",
+      "gold_evidence": [
+        {
+          "source_id": "note-037cdb0c-9803-6300-933c-a5032839c1fb-0",
+          "date": "2026-08-03",
+          "supporting_excerpt": "evaluation of uterine fundal height (procedure)"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N20",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "57b35df8-7594-b038-6d5b-56c3abb09ca8",
+      "question": "What kind of urinalysis was documented as completed in the August 3, 2026 note?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "A urine macro dipstick panel.",
+      "gold_evidence": [
+        {
+          "source_id": "note-57b35df8-7594-b038-6d5b-56c3abb09ca8-0",
+          "date": "2026-08-03",
+          "supporting_excerpt": "urinalysis macro (dipstick) panel - urine"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N21",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "question": "Does the July 24, 2026 note name an anxiety questionnaire among its completed reports?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Yes. It names the Generalized Anxiety Disorder 7-item questionnaire (GAD-7).",
+      "gold_evidence": [
+        {
+          "source_id": "note-3510e7c6-237f-d9b5-d0f6-75771d27ee31-1",
+          "date": "2026-07-24",
+          "supporting_excerpt": "generalized anxiety disorder 7 item (gad-7)"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N22",
+      "category": "beyond_excerpt",
+      "mode": "patient",
+      "patient_id": "96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba",
+      "question": "Which named fall assessment appears among the procedures in the July 24, 2026 note?",
+      "expected_answer_type": "narrative",
+      "expected_status": "answered",
+      "expected": "Assessment using the Morse Fall Scale.",
+      "gold_evidence": [
+        {
+          "source_id": "note-96d62dd7-19b3-f2c0-d6ec-48d8c3e351ba-0",
+          "date": "2026-07-24",
+          "supporting_excerpt": "assessment using morse fall scale (procedure)"
+        }
+      ],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N23",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "61d36363-6bfd-d11f-07f6-bc7a99f3402b",
+      "question": "What was the blood type recorded at the August 4, 2026 exam?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-08-04 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N24",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "01fcd14c-885b-1f7e-db0c-d554539d41a0",
+      "question": "What was the troponin result on July 28, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-07-28 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N25",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "3510e7c6-237f-d9b5-d0f6-75771d27ee31",
+      "question": "What did the brain MRI report on July 24, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-07-24 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N26",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "8cee56f8-6782-a715-1bcd-c36fed9a2f6e",
+      "question": "Can you find the left ventricular ejection fraction for July 14, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-07-14 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N27",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "239593a9-eac0-6d75-135f-fc9145f564ac",
+      "question": "What was the lead concentration on June 21, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-06-21 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N28",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "a0bcb4c2-c27d-b9b6-5db6-03c20f5aff80",
+      "question": "What was the visual acuity recorded on June 25, 2026?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-06-25 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N29",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "3135774e-55ab-80a3-17dd-d339e512c324",
+      "question": "Did the chart give a genetic sequencing result at the June 18, 2026 visit?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-06-18 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    },
+    {
+      "id": "N30",
+      "category": "missing_evidence",
+      "mode": "patient",
+      "patient_id": "8f59207c-afb5-fdb2-96a5-645ec4a1835e",
+      "question": "What was the stool culture result at the June 20, 2026 visit?",
+      "expected_answer_type": "narrative",
+      "expected_status": "insufficient_evidence",
+      "expected": "The indexed chart records for 2026-06-20 do not give the requested fact.",
+      "gold_evidence": [],
+      "expected_path": "vector"
+    }
+  ]
+}
